@@ -23,5 +23,5 @@ export function inscription(card, { solo, ready, roster } = {}) {
     div('imprint', div('seal','印'),small('已确认')),
     div('biography', summary, roster && summary && more,
       card.displayName && small('由 ',card.displayName,' 饰演'),
-      ready && small('已准备 ✓')))
+      Boolean(ready) && small('已准备 ✓')))
 }

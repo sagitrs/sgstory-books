@@ -61,7 +61,7 @@ export function synopsis({ book, room, ctx, enter, books, presetOnly }) {
     row(small(min + '–' + max + ' 人'), info.minutes && small(info.minutes.join('–') + ' 分钟')),
     switcher(ctx, books, book), btn('合起封面', back, 'link')),
   [div('between', title('序言'), creditButton(book)), p(info.synopsis),
-    info.hooks?.length && [h('h3', null, '此行'), p(info.hooks.join('　/　'))],
+    Boolean(info.hooks?.length) && [h('h3', null, '此行'), p(info.hooks.join('　/　'))],
     info.rulesSummary && [h('h3', null, '规则'), p(info.rulesSummary)],
     div('foot', room && small(room.title + ' · ' + room.code), proceed())], 'synopsis')
 }

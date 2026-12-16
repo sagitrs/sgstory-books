@@ -40,8 +40,8 @@ function member(ctx, m, rows) {
   const previous = local.rows?.get(m.id)
   const node = locked ?
     inscription({ ...card, self, displayName:m.display_name + (m.host ? ' · 桌主' : '') },
-      { ready:m.ready, roster:true }) :
-    div('between', row(m.display_name, m.host && ' · 桌主', self && '（你）'),
+      { ready:Boolean(m.ready), roster:true }) :
+    div('between', row(m.display_name, Boolean(m.host) && ' · 桌主', self && '（你）'),
       small((m.role === 'keeper' ? '守秘人' : card?.name || '玩家') + ' · ' + status(m)))
   if (self && locked && local.confirmed) node.classList.add('inscribing')
   if (self && !locked && local.withdrawn) {

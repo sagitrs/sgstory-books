@@ -97,6 +97,7 @@ async function party(open) {
   await a.locator('.rail').getByText('印',{exact:true}).waitFor()
   await a.locator('.rail').getByText('已确认').waitFor()
   assert.equal(await a.getByText('已准备 ✓').count(),0)
+  assert.ok(!(await a.locator('.rail .biography').first().textContent()).endsWith('0'))
   assert.ok(await button(a,'准备').isEnabled())
   await click(a,'准备')
   await a.locator('.rail').getByText('已准备 ✓').waitFor()
@@ -124,6 +125,7 @@ async function party(open) {
   await claim(d,'托马斯')
   await join(keeper,a.url(),'主持',true)
   await click(keeper,'准备')
+  assert.ok(!(await a.locator('.rail').textContent()).includes('主持0'))
   for (const page of players) {
     assert.deepEqual(await progress(page),{stage:'armed',page:0})
     await monitor(page)

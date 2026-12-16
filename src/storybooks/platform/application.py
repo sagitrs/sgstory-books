@@ -86,7 +86,7 @@ class Application:
         b = b or {}
         parts = path.strip("/").split("/")
         if parts == ["api", "health"] and method == "GET":
-            return dict(ok=True, version="2.0.0")
+            return dict(ok=True, version="2.1.0")
         if parts[:2] == ["api", "agent"]:
             return long_poll.route(
                 self.db, self.settings, self.service, token, method, parts[2:], b
