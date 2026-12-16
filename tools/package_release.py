@@ -49,10 +49,28 @@ def package(output: Path, include_local_books: bool = False) -> tuple[int, str]:
                     files.append(child)
 
     output.parent.mkdir(parents=True, exist_ok=True)
+    added_dirs: set[str] = set()
     with tarfile.open(output, "w:gz", format=tarfile.PAX_FORMAT) as tf:
         for file in files:
-            arcname = file.relative_to(ROOT).as_posix()
+            rel = file.relative_to(ROOT)
+            for parent in reversed(rel.parents):
+                if parent == Path("."):
+                    continue
+                dname = parent.as_posix()
+                if dname not in added_dirs:
+                    added_dirs.add(dname)
+                    dinfo = tarfile.TarInfo(name=dname)
+                    dinfo.type = tarfile.DIRTYPE
+                    dinfo.mode = 0o755
+                    dinfo.uid = 0
+                    dinfo.gid = 0
+                    dinfo.uname = "root"
+                    dinfo.gname = "root"
+                    dinfo.mtime = 0
+                    tf.addfile(dinfo)
+            arcname = rel.as_posix()
             info = tf.gettarinfo(file, arcname=arcname)
+            info.mode = 0o755 if (info.mode & 0o111) else 0o644
             info.uid = 0
             info.gid = 0
             info.uname = "root"
