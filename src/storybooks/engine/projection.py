@@ -310,6 +310,13 @@ def _attach_frame_urls(x, m, snap, policy_rev, frame_data, snap_data):
                         le["url"] = "/api/v1/media/" + token
                 layers.append(le)
             ve["layers"] = layers
+        # Grants rotate on every read. Compare only fully authorized views,
+        # including masks and all layers, without exposing asset identifiers.
+        if "url" in ve and all(
+            "asset" not in source or "url" in projected
+            for source, projected in zip(v.get("layers", ()), ve.get("layers", ()))
+        ):
+            ve["paintKey"] = spatial.opaque(x, m["id"], policy_rev, v)
         views.append(ve)
     out["views"] = views
     return out
@@ -319,8 +326,8 @@ def opening(x, sid):
     """Re-check public identities and the reader's first released snapshot."""
     cast = []
     denied = restricted(x, sid)
-    for seat, template, binding in x.sql(
-        """SELECT m.id,c.template_id,c.binding_json FROM members m
+    for seat, template, binding, player in x.sql(
+        """SELECT m.id,c.template_id,c.binding_json,m.display_name FROM members m
         JOIN characters c ON c.instance_id=m.instance_id AND c.seat_id=m.id
         WHERE m.instance_id=:i AND m.role='player' AND m.status!='left'
         AND c.status='locked' ORDER BY m.id"""
@@ -338,6 +345,11 @@ def opening(x, sid):
         asset = x.pack.assets.get(aid)
         if asset and asset["public"] and media_allowed(x, sid, aid):
             card["portrait"] = "/api/v1/public/" + asset["sha256"]
+        strengths = public.get("strengths", ())
+        if isinstance(strengths, (list, tuple)) and strengths and allowed(x, sid, strengths):
+            card["strengths"] = [v for v in strengths if isinstance(v, str)][:2]
+        if seat != sid and allowed(x, sid, player):
+            card["displayName"] = player
         if allowed(x, sid, card):
             cast.append(dict(card, self=seat == sid))
     result = dict(cast=cast)
@@ -345,18 +357,24 @@ def opening(x, sid):
         "SELECT data FROM snapshots WHERE instance_id=:i AND seat=:s ORDER BY position LIMIT 1",
         s=sid,
     )
+    scene = ""
     if first:
         visible = narrow(x, sid, json.loads(first[0])).data
         entry = visible.get("entry")
+        scene = visible.get("frame", {}).get("scene", "")
         # Keep private lines, choices and pending interactions in the live stage.
         if entry and not entry.get("whisper") and entry["kind"] in ("narration", "dialogue"):
             intro = dict(
-                scene=visible.get("frame", {}).get("scene", ""),
+                scene=scene,
                 speaker=entry["speaker"],
                 text=entry["text"],
             )
             if allowed(x, sid, intro):
                 result["intro"] = intro
+    if "intro" not in result:
+        synopsis = x.pack.manifest["public"].get("synopsis", "")
+        text = synopsis[:160] if isinstance(synopsis, str) and allowed(x, sid, synopsis) else ""
+        result["intro"] = dict(scene=scene, text=text)
     return result
 
 
@@ -396,6 +414,7 @@ def state(x, m, session):
         ending = json.loads(row["ending_json"])
         if allowed(x, sid, ending):
             result["ending"] = ending
+        result["endedAt"] = row["ended_at"]
         result["durationSeconds"] = row["ended_at"] - row["started_at"]
         result["stamps"] = x.pack.manifest.get("stamps", ())
     if m["role"] == "keeper" and row["phase"] == "epilogue":
@@ -452,6 +471,11 @@ def state(x, m, session):
         AND status IN ('queued','active','review','yielded','rejected')""",
         s=sid,
     )
+    if snap["position"] == 1 and not own and x.one(
+        "SELECT 1 FROM intents WHERE instance_id=:i AND seat=:s", s=sid
+    ):
+        # A withdrawn first action still counts as having entered play.
+        result["hasActed"] = True
     if own:
         result["intent"] = dict(
             id=own["id"], revision=own["revision"], status=own["status"]

@@ -34,17 +34,22 @@ export function openTable(room, render) {
     if (events.signal.aborted || busy) return
     ctx.local.sync?.('已同步')
     const old = ctx.state
-    const reset = !old || ['seat','role','generation','phase','policyRev'].some(k => old[k] !== state[k])
+    const changed = !old || ['seat','role','generation','policyRev'].some(k => old[k] !== state[k])
+    const reset = changed || old.phase !== state.phase
     if (!reset && old.rev === state.rev && old.tableRev === state.tableRev) return
     if (reset) {
       ctx.scope.abort()
       ctx.scope = new AbortController()
-      ctx.local = {}
+      const finalView = !changed && old.phase === 'reading' && state.phase === 'epilogue'
+      ctx.local = finalView ? { dir:ctx.local.dir } : {}
       ctx.turn = null
       delete ctx.scenario
       dismiss()
       notice('')
-      document.querySelector('main').replaceChildren()
+      // Keep the outgoing layout measurable until the synchronous phase handoff.
+      // Clear it immediately when access changes or the next view needs async reads.
+      if (changed || state.role === 'keeper' && state.phase === 'reading')
+        document.querySelector('main').replaceChildren()
     }
     if (state.phase === 'reading' && state.role === 'keeper') {
       state.inbox = await ctx.get('keeper/inbox')

@@ -3,6 +3,7 @@ import { synopsisOf, openTable } from './store.js'
 import { h, div, row, p, btn, field, input, form, submit, modal, dismiss, report, notice, credits, small } from './components/ui.js'
 import { desk, invited } from './phases/desk.js'
 import { synopsis } from './phases/synopsis.js'
+import { createPortal } from './components/portal.js'
 import { casting } from './phases/casting.js'
 import { reading } from './phases/reading.js'
 import { epilogue } from './phases/epilogue.js'
@@ -12,6 +13,7 @@ import { ambience, soundOn, toggleSound } from './slots/host.js'
 const main = document.querySelector('main')
 const mast = document.querySelector('#mast')
 const dialog = document.querySelector('dialog')
+const portal = createPortal(main,mast)
 let live, stage
 const preferences = [['contrast','高对比'],['large','大字'],['quiet-motion','减少动态']]
 for (const [key] of preferences) document.documentElement.classList.toggle(key, localStorage.getItem(key) === '1')
@@ -52,14 +54,9 @@ function menu(book) {
     modal('菜单', div('menu',
       live && small('桌号 ' + live.room.code),
       book && btn('ℹ 版权与署名', () => modal('创作署名与许可', credits(book))),
-      state?.opening && btn('重温开篇人物志', () => {
-        const opening = live.state.opening
-        const { cast, intro } = opening
-        modal('开篇人物志', div('credits', cast.map(c => div('',
-          h('h3',null,c.name,c.self && '（你）'), small(c.occupation), p(c.summary || c.tagline))),
-        intro && [h('h3',null,intro.scene), small(intro.speaker), p(intro.text)]), false, next => {
-          if (JSON.stringify(next.opening) !== JSON.stringify(opening)) dismiss()
-        })
+      state?.phase === 'reading' && state.opening && btn('重温开篇人物志', () => {
+        dismiss()
+        portal.revisit(live)
       }),
       state?.phase === 'reading' && matchMedia('(max-width:959px)').matches && soundButton(),
       btn('访客书签 / 恢复', settings), btn('显示与无障碍设置', settings),
@@ -91,9 +88,10 @@ function mount(next, content, book = live?.state?.book) {
     else header(book)
     main.focus({ preventScroll: true })
     window.scrollTo(0,0)
-    const motion = next === 'closed' ? 'close' : old === 'invite' || !old ? 'open' : 'turn'
-    if (next !== 'reading') content.classList.add('motion-' + motion)
-    notice(({ synopsis: '序言', casting: '出场角色', reading: '第一章', epilogue: '全书终', bound: '已装订' })[next] || '')
+    if (['reading','epilogue','closed'].includes(next)) return
+    const motion = old === 'invite' || !old ? 'open' : 'turn'
+    content.classList.add('motion-' + motion)
+    notice(({ synopsis: '序言', casting: '出场角色', bound: '已装订' })[next] || '')
   } else if (active && !active.isConnected && key) {
     const target = Array.from(main.querySelectorAll('input,select,textarea,button')).find(v =>
       (v.name || v.getAttribute('aria-label') || v.textContent) === key)
@@ -102,6 +100,9 @@ function mount(next, content, book = live?.state?.book) {
   }
 }
 function draw(ctx) {
+  portal.render(ctx, previous => drawPhase(ctx,previous))
+}
+function drawPhase(ctx,previous) {
   const { state: s, room } = ctx
   ambience(s.phase === 'reading' ? ctx : null)
   if (ctx.local.lookBack || ['cover','synopsis'].includes(s.phase)) {
@@ -111,7 +112,7 @@ function draw(ctx) {
     const view = reading(ctx, roomBar)
     view.dataset.rev = s.rev
     mount('reading',view)
-  } else mount(s.closed || s.phase === 'bound' ? 'closed' : 'epilogue', epilogue(ctx))
+  } else mount(s.closed || s.phase === 'bound' ? 'closed' : 'epilogue', epilogue(ctx,previous))
 }
 async function enter(room) {
   live?.stop()
@@ -148,7 +149,7 @@ window.addEventListener('popstate', () => {
 const currentHash = location.hash
 if (history.state?.modal || history.state?.drawer) history.replaceState(null,'')
 document.addEventListener('keydown', e => {
-  if (e.isComposing || dialog.open) return
+  if (e.isComposing || dialog.open || portal.keydown(e)) return
   if (live?.local.closeDrawer) {
     if (e.key === 'Escape') live.local.closeDrawer()
     return

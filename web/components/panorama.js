@@ -79,8 +79,16 @@ function overlays(g, view) {
   }
 }
 
-export function plate(view, signal) {
+export function plate(view, signal, previous) {
   const canvas = h('canvas', { width: 1344, height: 756, role: 'img', 'aria-label': view.alt || '场景插图' })
+  if (view.paintKey) canvas.dataset.view = view.paintKey
+  if (view.paintKey && previous?.dataset.view === view.paintKey && previous.dataset.painted) {
+    canvas.width = previous.width
+    canvas.height = previous.height
+    canvas.getContext('2d').drawImage(previous,0,0)
+    canvas.dataset.painted = 'true'
+    return canvas
+  }
   async function paint() {
     const layers = view.layers || []
     const images = await Promise.all([view,...layers].map(async part =>
@@ -98,6 +106,7 @@ export function plate(view, signal) {
       layers.forEach((v,i) => layer(g,v,images[i+1]))
       overlays(g,view)
       canvas.dataset.painted = 'true'
+      canvas.dispatchEvent(new Event('painted'))
     } finally { images.forEach(image => image?.close()) }
   }
   paint().catch(error => { if (canvas.isConnected && !signal?.aborted) report(error) })
@@ -200,7 +209,13 @@ export function panorama(ctx, select) {
       local.scene = frame?.sceneId
       local.dir = frame?.defaultDir
     }
-    show(views.find(v => v.dir === local.dir) || views[0])
+    const nextView = views.find(v => v.dir === local.dir) || views[0]
+    // Keep the current pixels, but always use the latest grants when turning.
+    if (nextView?.paintKey && current?.paintKey === nextView.paintKey &&
+        picture.querySelector('canvas[data-painted]')) {
+      current = nextView
+      for (const b of controls.querySelectorAll('.arrow')) b.disabled = views.length < 2
+    } else show(nextView)
   }
   return { controls, picture, mark, update }
 }

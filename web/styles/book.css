@@ -55,7 +55,7 @@
   *,*::before,*::after{animation:none!important;transition:none!important}
   .motion-open:after,.motion-turn:after,.motion-close:after{display:none}
 }
-.quiet-motion *,.quiet-motion *:after{transition:none!important;animation:none!important}
+.quiet-motion *,.quiet-motion *:before,.quiet-motion *:after{transition:none!important;animation:none!important}
 .quiet-motion :is(.motion-open,.motion-turn,.motion-close):after{display:none}
 .still:not(:empty){margin-block:12px}
 .still img{width:100%;height:auto}

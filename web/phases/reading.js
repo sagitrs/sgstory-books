@@ -167,7 +167,7 @@ function actionDock(ctx, dock, picture, info) {
 }
 
 function stage(ctx, roomBar) {
-  const scene = h('h2')
+  const scene = h('h2', { tabIndex:-1 })
   const status = div('status')
   const buttons = div('scene-actions')
   const picture = panorama(ctx, t => composer.select(t))

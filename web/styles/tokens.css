@@ -25,11 +25,12 @@
 body,h1,h2,h3,p,figure,ul,pre{margin:0}
 body{
   min-height:100dvh;
-  background:
+  --walnut:
     radial-gradient(ellipse at 24% 6%,#bd854b40,transparent 63%),
     repeating-linear-gradient(94deg,#140b060d 1px,transparent 3px 9px,#95542509 10px 11px,transparent 18px 23px),
     repeating-linear-gradient(89deg,transparent 4px 39px,#150c0733 40px,transparent 47px 98px),
     linear-gradient(125deg,#372720,#211b18 64%,#171312);
+  background:var(--walnut);
   padding:max(0px,env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
 }
 h1,h2,h3,.brand{font-family:var(--book-title-face);line-height:1.4;font-weight:700;letter-spacing:.07em}

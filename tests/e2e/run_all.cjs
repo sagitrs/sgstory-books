@@ -78,6 +78,7 @@ async function run() {
     await require('./test_reading_and_slots.cjs')(game)
     await lifecycle.finish(game)
     await lifecycle.freeform(open)
+    await require('./test_portal_transitions.cjs')(open)
   })
   await serve(true, mobile.preset)
   console.log('PASS Chromium desktop + mobile · no console, page or HTTP errors')

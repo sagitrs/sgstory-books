@@ -33,11 +33,15 @@ export const btn = (text, fn, className = '', props = {}) => h('button', {
 }, text)
 
 let timer
-export function notice(message) {
-  const node = document.querySelector('#message')
+export function notice(message, delay = 5500) {
+  // A native modal makes the document behind it inert, including live regions.
+  const node = document.querySelector('dialog[open] .toast') || document.querySelector('#message')
+  if (timer) {
+    clearTimeout(timer.id)
+    timer.node.textContent = ''
+  }
   node.textContent = message
-  clearTimeout(timer)
-  timer = setTimeout(() => { node.textContent = '' }, 5500)
+  timer = { node, id:setTimeout(() => { node.textContent = ''; timer = null },delay) }
 }
 export function report(err) {
   if (err.name === 'AbortError') return
@@ -105,7 +109,8 @@ export function modal(label, content, wide = false, refresh) {
   modalSignal = new AbortController()
   dialog.className = wide ? 'wide' : ''
   dialog.replaceChildren(div('between', h('h2', { id: 'dialog-title' }, label),
-    btn('关闭', () => dismiss())), div('errors', h('span', { role: 'alert' })), content)
+    btn('关闭', () => dismiss())), div('errors', h('span', { role: 'alert' })),
+    h('div', { className:'toast', role:'status' }), content)
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
   return modalSignal.signal

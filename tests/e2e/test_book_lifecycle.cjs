@@ -15,7 +15,7 @@ async function claim(page,card) {
   await click(page,'认领角色')
   await click(page,'确认角色')
   await click(page,'准备')
-  await button(page,'取消准备并编辑').waitFor()
+  await button(page,'撤印重选（取消准备）').waitFor()
 }
 async function menuCredits(page) {
   assert.equal(await button(page,'创作署名与许可').count(),0)
@@ -54,7 +54,7 @@ async function start(open) {
   await click(player,'回到出场角色')
   await player.reload()
   await click(player,'继续上次阅读')
-  await button(player,'取消准备并编辑').waitFor()
+  await button(player,'撤印重选（取消准备）').waitFor()
   await join(mobile,url,'乙')
   await fit(mobile)
   await claim(mobile,'艾琳')
@@ -65,6 +65,7 @@ async function start(open) {
   await menuCredits(keeper)
   assert.equal(await keeper.locator('.spread,.leaf').count(),0)
   await fit(keeper)
+  await Promise.all([player,mobile].map(page => click(page,'跳过序幕 ⟫')))
   await button(player,'提出行动').waitFor()
   await player.locator('.inventory').getByText('可行动时选用').waitFor()
   await click(player,'提出行动')
@@ -90,6 +91,7 @@ async function finish({player,mobile,keeper,url}) {
   await keeper.getByLabel('正文',{exact:true}).fill('朝阳升起。')
   await keeper.getByLabel('结局与去向（留空则继续）').fill('晨雾散尽。')
   await click(keeper,'发布正文')
+  await player.locator('main:not([inert]) .epilogue').waitFor()
   await player.getByLabel('留名',{exact:true}).fill('归来者')
   await menuCredits(player)
   await player.getByLabel('印章').selectOption('briar')
@@ -144,6 +146,8 @@ async function freeform(open) {
   await join(keeper,page.url(),'主持',true)
   await click(keeper,'准备')
   await click(page,'翻到第一章')
+  await click(page,'翻下一页 ›')
+  await click(page,'踏入故事')
   await click(page,'倾听')
   await page.getByText('只有风声。').waitFor()
   await click(page,'关闭')
@@ -165,11 +169,14 @@ async function freeform(open) {
   await click(page,'提出行动')
   await keeper.locator('.queue').getByText('换一支笔').waitFor()
   await keeper.locator('.queue').getByText(/propose/).waitFor()
+  await click(page,'菜单')
+  await click(page,'重温开篇人物志')
   await keeper.getByText('多段发布与效果').click()
   await keeper.getByLabel('段落 JSON',{exact:true}).fill(JSON.stringify([
     {type:'choice',to:seat,text:'哪一种笔？',options:[{id:'ink',label:'墨笔'},{id:'graphite',label:'铅笔'}]}
   ]))
   await click(keeper,'发布正文')
+  await click(page,'轮到你了 · 进入正文')
   await page.locator('.live .whisper').getByText(/仅你可见/).waitFor()
   await click(page,'墨笔')
   await keeper.locator('.queue').getByText('墨笔').waitFor()
@@ -193,4 +200,4 @@ async function freeform(open) {
   await restored.locator('.archive .cover').waitFor()
   console.log('PASS freeform book mobile → no tracks → bound edition')
 }
-module.exports = { start,finish,freeform }
+module.exports = { start,finish,freeform,join,claim }
