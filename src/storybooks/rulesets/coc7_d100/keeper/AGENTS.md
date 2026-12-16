@@ -1,0 +1,1 @@
+Request checks by skill, bonus and penalty counts (0–2), and difficulty. The server shares units across tens dice, reads 00 as 100 and returns the selected grade. Cite rollId once. Use signed hp, san, mp, luck deltas and add/remove condition arrays.

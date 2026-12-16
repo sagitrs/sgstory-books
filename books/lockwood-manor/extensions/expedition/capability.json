@@ -1,0 +1,149 @@
+{
+  "id": "expedition",
+  "v": 1,
+  "phases": [
+    "reading"
+  ],
+  "permission": "active_reader_at_frontier",
+  "slots": [
+    {
+      "name": "stage-top-bar",
+      "component": "status",
+      "label": "探索"
+    },
+    {
+      "name": "ambient-chrome",
+      "component": "lighting",
+      "label": "光照"
+    }
+  ],
+  "effects": {
+    "step": {
+      "hook": true,
+      "input": {
+        "required": [
+          "seat"
+        ],
+        "properties": {
+          "seat": "text",
+          "active": "text",
+          "passes": "text",
+          "action": "text",
+          "lock": "text",
+          "open": "boolean",
+          "gift": "text",
+          "method": "text",
+          "seats": "text",
+          "target": "text",
+          "color": "text",
+          "path": "text",
+          "name": "text",
+          "safe": "boolean",
+          "hours": "integer"
+        }
+      }
+    },
+    "tick": {
+      "hook": true,
+      "input": {
+        "required": [],
+        "properties": {
+          "active": "text",
+          "passes": "text",
+          "hours": "integer"
+        }
+      }
+    },
+    "hours": {
+      "hook": true,
+      "input": {
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": "integer"
+        }
+      }
+    },
+    "light": {
+      "hook": true,
+      "input": {
+        "required": [],
+        "properties": {
+          "lamp": "boolean",
+          "chandelier": "boolean",
+          "dark": "boolean",
+          "time": "text",
+          "weather": "text"
+        }
+      }
+    },
+    "moss": {
+      "hook": true,
+      "input": {
+        "required": [
+          "seat"
+        ],
+        "properties": {
+          "seat": "text",
+          "roll": "integer"
+        }
+      }
+    },
+    "cure": {
+      "hook": true,
+      "input": {
+        "required": [
+          "seat",
+          "patient",
+          "healthy_relative"
+        ],
+        "properties": {
+          "seat": "text",
+          "patient": "text",
+          "healthy_relative": "boolean",
+          "outside_herbalist": "boolean"
+        }
+      }
+    },
+    "entity": {
+      "hook": true,
+      "input": {
+        "required": [
+          "who",
+          "room"
+        ],
+        "properties": {
+          "who": "text",
+          "room": "text",
+          "hidden": "boolean",
+          "zone": "text"
+        }
+      }
+    },
+    "event": {
+      "hook": true,
+      "input": {
+        "required": [
+          "roll"
+        ],
+        "properties": {
+          "roll": "integer",
+          "detail": "integer",
+          "reaction": "integer"
+        }
+      }
+    },
+    "burn": {
+      "hook": true,
+      "input": {
+        "required": [
+          "room"
+        ],
+        "properties": {
+          "room": "text"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "id":"echo","v":1,"phases":["reading"],"permission":"active_reader_at_frontier",
+ "slots":[{"name":"viewport-action","component":"button","label":"倾听"}],
+ "read":{"input":{"properties":{}},"output":"inspection.v1"},
+ "content":{"title":"回声","caption":"只有风声。"},
+ "intent":{"required":["words"],"properties":{"words":"text"}},
+ "effects":{"sound":{"input":{"required":["on"],"properties":{"on":"boolean"}},"fact":"echoed","value":"on"}}
+}

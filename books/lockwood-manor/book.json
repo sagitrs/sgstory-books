@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "lockwood-manor",
+  "version": "2.0.0",
+  "title": "洛克伍德庄园的遗忘",
+  "locale": "zh-CN",
+  "public": {
+    "tone": "哥特奇幻",
+    "setting": "瀑布城以北",
+    "players": {
+      "min": 1,
+      "max": 4
+    },
+    "minutes": [
+      120,
+      240
+    ],
+    "synopsis": "庄园沉寂了数十年。有人寻找安娜的旧物，有人追问村中怪病的缘由。",
+    "hooks": [
+      "米洛女士的委托",
+      "白鸦的请求"
+    ],
+    "rulesSummary": "百分制豁免，逐席探索，留意光照与时间。",
+    "cover": "cover",
+    "emblem": "briar"
+  },
+  "theme": {
+    "binding": "cloth",
+    "cloth": "#173935",
+    "stock": "laid",
+    "paper": "#F3EAD6",
+    "ink": "#20312C",
+    "seal": "#923D34",
+    "accent": "#38655B",
+    "titleFace": "song",
+    "bodyFace": "song",
+    "uiFace": "hei"
+  },
+  "credits": {
+    "byline": "Yochai Gal / Adam Hensley / Yossi Krausz / Derek B. / Cairn Press",
+    "sourceLabel": "CAS-4 原作",
+    "source": "https://cairnrpg.com/adventures/first-party/cas-4/",
+    "licenseLabel": "CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "ATTRIBUTION.md",
+    "distribution": "personal",
+    "allowDownload": true
+  },
+  "ruleset": {
+    "id": "cairn_d100",
+    "version": "1.0.0"
+  },
+  "chargen": {
+    "policy": "pregen_only"
+  },
+  "cast": "cast.json",
+  "world": "world.json",
+  "assets": "assets/index.json",
+  "keeper": "keeper/AGENTS.md",
+  "capabilities": [
+    {
+      "id": "expedition",
+      "v": 1,
+      "slots": [
+        "stage-top-bar",
+        "ambient-chrome"
+      ]
+    },
+    {
+      "id": "reflection",
+      "v": 1,
+      "slots": [
+        "viewport-action",
+        "inspector-modal"
+      ]
+    },
+    {
+      "id": "commissions",
+      "v": 1,
+      "slots": [
+        "drawer-tab"
+      ]
+    },
+    {
+      "id": "recognition",
+      "v": 1,
+      "slots": [
+        "entry-transform"
+      ]
+    }
+  ],
+  "hooks": "hooks.py",
+  "allowDownload": true,
+  "stamps": [
+    "briar"
+  ]
+}

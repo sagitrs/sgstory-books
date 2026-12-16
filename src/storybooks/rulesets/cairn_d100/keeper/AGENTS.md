@@ -1,0 +1,1 @@
+Resolve saves by skill or attribute. A percentile result at or below its current value succeeds. Cite rollId once. Use signed hp, san, mp, luck changes within caps. Add or remove named conditions using arrays.

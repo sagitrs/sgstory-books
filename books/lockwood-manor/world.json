@@ -1,0 +1,2273 @@
+{
+  "start": "1_gate",
+  "opening": [
+    {
+      "type": "narration",
+      "text": "马里乌斯携露西亚娜与女儿安娜回到祖宅后，不足一年便断了音讯。数十年后，下游传来怪病的消息。"
+    },
+    {
+      "type": "narration",
+      "text": "米洛女士托你们找回安娜的私人物品，打听她最后的行踪。白鸦则请求你们找到疗法，制止安息村的疫情。"
+    },
+    {
+      "type": "decision",
+      "text": "浓雾贴地，锈蚀的高门只留一道狭缝。门内小径向北延伸，西边另有一条岔路。你们先往哪里去？"
+    }
+  ],
+  "secrets": {
+    "victim.name": [
+      "伊泽贝尔",
+      "伊索贝尔",
+      "Isobel",
+      "项链主人的姓名"
+    ],
+    "victim.identity": [
+      "半女巫",
+      "被害女仆",
+      "白鸦女仆",
+      "half-witch"
+    ],
+    "marius.form": [
+      "马里乌斯化为蔓生怪",
+      "马里乌斯变成怪物"
+    ],
+    "luciana.fate": [
+      "露西亚娜的遗体",
+      "母亲自尽"
+    ],
+    "anna.full_name": [
+      "Annafranax",
+      "安娜弗拉纳克斯",
+      "安娜的完整姓名"
+    ],
+    "anna.escape": [
+      "安娜逃入森林",
+      "安娜喝下黑糖浆"
+    ],
+    "mora.identity": [
+      "莫拉",
+      "Cauchemora",
+      "梦魇精灵",
+      "守护安娜的精灵"
+    ],
+    "passage.blue_private": [
+      "镜后密道",
+      "通往私人寝室的暗门",
+      "镜后通道",
+      "镜后有一条折廊"
+    ],
+    "mirror.network": [
+      "监视网络",
+      "窥视其他房间",
+      "监视其他房间",
+      "镜面网络",
+      "scrying mirror"
+    ],
+    "curse.source": [
+      "诅咒源头",
+      "诅咒的源头",
+      "尸体污染"
+    ],
+    "curse.rite": [
+      "墓前呼唤",
+      "墓前喊出",
+      "呼名解咒"
+    ],
+    "cure": [
+      "健康亲属",
+      "健康的亲属",
+      "健康血亲"
+    ],
+    "grave": [
+      "颈有白鸦刺青",
+      "墓中女尸"
+    ],
+    "mora.testimony": [
+      "精灵的证词"
+    ],
+    "shadow.play": [
+      "棱镜的第三幕"
+    ],
+    "well.vision": [
+      "井中幻象"
+    ],
+    "appendix": [
+      "无色标的附录"
+    ],
+    "research": [
+      "工坊笔记"
+    ],
+    "staff": [
+      "家庭账簿"
+    ],
+    "exploration": [],
+    "rot": [],
+    "daisy": [],
+    "vial.red.identified": [],
+    "vial.black.identified": [],
+    "vial.blue.identified": [],
+    "vial.purple.identified": [],
+    "background.erin": [
+      "未寄出的回信",
+      "村里来信说师父也开始咳嗽。我要找到他当年未能带回的研究记录。"
+    ],
+    "background.roland": [
+      "断流的溪谷",
+      "我曾向白鸦发誓守护林地。最近连鹿群都绕开了庄园下游的溪流。"
+    ],
+    "background.cecilia": [
+      "空白的一页",
+      "米洛家的家谱里有一页被撕走了。我认得装订线上特殊的红绿丝结。"
+    ],
+    "background.thomas": [
+      "父亲的工单",
+      "父亲曾为庄园修过露天剧场，回家后再也不肯谈起那里的灯光。"
+    ],
+    "item.book": [],
+    "item.cord": [],
+    "item.diary": [],
+    "item.food": [],
+    "item.herbs": [],
+    "item.ink": [],
+    "item.ink_blank": [],
+    "item.ink_butterfly": [],
+    "item.ink_circle": [],
+    "item.ink_dash": [],
+    "item.lamp": [],
+    "item.lens": [],
+    "item.lockwood": [],
+    "item.milo_crest": [],
+    "item.necklace": [],
+    "item.rope": [],
+    "item.rot": [],
+    "item.shard": [],
+    "item.shears": [],
+    "item.single_key": [],
+    "item.tools": [],
+    "item.vial_black": [],
+    "item.vial_blue": [],
+    "item.vial_purple": [],
+    "item.vial_red": [],
+    "item.whistle": []
+  },
+  "subjects": {
+    "milo": [
+      "米洛女士",
+      "Lady Milo"
+    ],
+    "anna": [
+      "安娜",
+      "Annafranax"
+    ],
+    "marius": [
+      "马里乌斯",
+      "Marius"
+    ],
+    "luciana": [
+      "露西亚娜",
+      "卢西亚娜",
+      "Luciana"
+    ],
+    "mora": [
+      "莫拉",
+      "Mora",
+      "Cauchemora"
+    ],
+    "isobel": [
+      "伊泽贝尔",
+      "伊索贝尔",
+      "Isobel"
+    ],
+    "keeper": [
+      "管家"
+    ],
+    "jacob": [
+      "雅各布",
+      "Jacob"
+    ],
+    "lester": [
+      "莱斯特",
+      "Lester"
+    ],
+    "creeper": [
+      "垂藤怪"
+    ],
+    "mossling": [
+      "苔灵"
+    ],
+    "infected": [
+      "染病苔灵"
+    ],
+    "ghost": [
+      "幽魂"
+    ],
+    "erin": [
+      "艾琳·维尔",
+      "艾琳",
+      "维尔",
+      "草药师",
+      "erin"
+    ],
+    "roland": [
+      "罗兰·阿什",
+      "罗兰",
+      "阿什",
+      "白鸦巡林人",
+      "roland"
+    ],
+    "cecilia": [
+      "塞西莉亚·莫尔",
+      "塞西莉亚",
+      "莫尔",
+      "家谱学者",
+      "cecilia"
+    ],
+    "thomas": [
+      "托马斯·芬奇",
+      "托马斯",
+      "芬奇",
+      "剧场机械师",
+      "thomas"
+    ]
+  },
+  "spirits": [
+    "mora",
+    "isobel",
+    "ghost",
+    "mossling",
+    "infected"
+  ],
+  "facts": {
+    "cycle": 0,
+    "hours": 0,
+    "stay": 0,
+    "acted": [],
+    "moved": false,
+    "worked": {},
+    "events_due": 0,
+    "visited": [
+      "1_gate"
+    ],
+    "last_event": "",
+    "weather": "mist",
+    "time": "day",
+    "lamp": false,
+    "chandelier": false,
+    "dark": false,
+    "light": "day",
+    "party": {},
+    "known": {},
+    "revealed": {},
+    "owners": {},
+    "sick": {},
+    "impaired": {},
+    "fatigue": {},
+    "hallucinations": [],
+    "bound": [],
+    "theater": 0,
+    "final_curtain": -1,
+    "curse": true,
+    "rot": "covered",
+    "ghost": "",
+    "ghost_until": -1,
+    "mirror_healed": false,
+    "mirror_network": false,
+    "milo": false,
+    "ravens": false,
+    "awards": {},
+    "favor": false,
+    "ending": "",
+    "keys": {},
+    "brittle": {},
+    "spread": [],
+    "permanent": false,
+    "entities": {
+      "marius": {
+        "room": "6_workshop",
+        "zone": "center",
+        "hidden": false
+      }
+    },
+    "front": "closed",
+    "window": 0,
+    "red": "locked",
+    "yellow": "locked",
+    "broom": "sealed",
+    "sheets": "intact",
+    "passage": "hidden",
+    "shard": "bed",
+    "rocks": 0,
+    "soil": "covered",
+    "prism": "idle",
+    "shroud": "covered",
+    "vial.red.remaining": 3,
+    "vial.red.identified": false,
+    "vial.black.remaining": 1,
+    "vial.black.identified": false,
+    "vial.blue.remaining": 2,
+    "vial.blue.identified": false,
+    "vial.purple.remaining": 1,
+    "vial.purple.identified": false
+  },
+  "items": {
+    "lamp": {
+      "label": "遮光提灯",
+      "asset": "item_lamp"
+    },
+    "shears": {
+      "label": "园艺剪",
+      "asset": "item_shears"
+    },
+    "food": {
+      "label": "干粮",
+      "asset": "item_food"
+    },
+    "herbs": {
+      "label": "草药匣",
+      "asset": "item_herbs"
+    },
+    "lens": {
+      "label": "放大镜",
+      "asset": "item_lens"
+    },
+    "rope": {
+      "label": "绳索",
+      "asset": "item_rope"
+    },
+    "whistle": {
+      "label": "鸟哨",
+      "asset": "item_whistle"
+    },
+    "book": {
+      "label": "家谱抄本",
+      "asset": "item_book"
+    },
+    "ink": {
+      "label": "墨盒",
+      "asset": "item_ink"
+    },
+    "tools": {
+      "label": "机械工具箱",
+      "asset": "item_tools"
+    },
+    "cord": {
+      "label": "舞台细索",
+      "asset": "item_cord"
+    },
+    "rot": {
+      "label": "微光菌",
+      "asset": "item_rot"
+    },
+    "shard": {
+      "label": "玻璃碎片",
+      "asset": "item_shard"
+    },
+    "diary": {
+      "label": "小日记",
+      "asset": "item_diary"
+    },
+    "necklace": {
+      "label": "红宝石项链",
+      "asset": "item_necklace"
+    },
+    "single_key": {
+      "label": "一次性钥匙",
+      "asset": "item_single_key"
+    },
+    "lockwood": {
+      "label": "洛克伍德家徽",
+      "asset": "item_lockwood"
+    },
+    "milo_crest": {
+      "label": "米洛家徽",
+      "asset": "item_milo_crest"
+    },
+    "ink_circle": {
+      "label": "圆圈墨水瓶",
+      "asset": "item_ink_circle"
+    },
+    "ink_butterfly": {
+      "label": "蝴蝶墨水瓶",
+      "asset": "item_ink_butterfly"
+    },
+    "ink_blank": {
+      "label": "空签墨水瓶",
+      "asset": "item_ink_blank"
+    },
+    "ink_dash": {
+      "label": "横线墨水瓶",
+      "asset": "item_ink_dash"
+    },
+    "vial_red": {
+      "label": "红色液体",
+      "asset": "item_vial_red"
+    },
+    "vial_black": {
+      "label": "黑色液体",
+      "asset": "item_vial_black"
+    },
+    "vial_blue": {
+      "label": "蓝色液体",
+      "asset": "item_vial_blue"
+    },
+    "vial_purple": {
+      "label": "紫色液体",
+      "asset": "item_vial_purple"
+    }
+  },
+  "cards": {
+    "model": {
+      "title": "玩具屋剖面",
+      "text": "蓝房北墙镜后有一条折廊，直通私人寝室的搁架。",
+      "asset": "card_model",
+      "requires": "passage.blue_private"
+    },
+    "appendix": {
+      "title": "无色标的附录",
+      "text": "钥匙糖浆在锁中凝成一次性钥匙。虚空灵液使旧识永久遗忘饮者，精灵例外。脆刃液强化金属锋刃，见血即碎。繁花之死沿相接植物蔓延，遇水停止。",
+      "asset": "card_appendix",
+      "requires": "appendix"
+    },
+    "research": {
+      "title": "工坊笔记",
+      "text": "治疗苔病须由草药师依笔记施治，还需要患者的健康亲属。末行写着明天将开始在安娜身上试验。",
+      "asset": "card_research",
+      "requires": "research"
+    },
+    "child": {
+      "title": "床垫间的小日记",
+      "text": "母亲病了，父亲越来越古怪。母亲要帮我逃走，嘱咐我跑远再喝工坊的黑糖浆。署名 Annafranax Milo Lockwood。",
+      "asset": "card_child",
+      "requires": "anna.full_name"
+    },
+    "ruby": {
+      "title": "项链刻字",
+      "text": "宝石背面刻有伊泽贝尔的名字。",
+      "asset": "card_ruby",
+      "requires": "victim.name"
+    },
+    "staff": {
+      "title": "家庭账簿",
+      "text": "雇员：雅各布、莱斯特、……bel。最后一个名字被涂掉了。",
+      "asset": "card_staff",
+      "requires": "staff"
+    }
+  },
+  "scenes": {
+    "1_gate": {
+      "sourceId": "1_gates",
+      "label": "庄园铁门",
+      "default": "north",
+      "area": "庭园",
+      "intro": "浓雾贴地，锈蚀的高门只留一道狭缝。",
+      "center": [
+        1994,
+        2725
+      ],
+      "exits": {
+        "3a_south_lawn": "trail",
+        "2_servants_quarters": "fork"
+      },
+      "views": {
+        "north": {
+          "asset": "view_1_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "trail",
+              "label": "林荫道",
+              "shapes": [
+                [50, 59, 3, 17]
+              ]
+            },
+            {
+              "id": "iron",
+              "label": "铁门",
+              "shapes": [
+                [34, 47, 12, 28]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_1_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "hedge",
+              "label": "高篱",
+              "shapes": [
+                [49, 40, 31, 25]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_1_south",
+          "masks": [
+            {
+              "id": "s1",
+              "group": "lock",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "lock"
+              ],
+              "shapes": [
+                [25, 54, 8, 24],
+                [24, 65, 7, 15]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "lock",
+              "label": "雾中锁头",
+              "shapes": [
+                [25, 56, 5, 15]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_1_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "fork",
+              "label": "西岔路",
+              "shapes": [
+                [42, 69, 13, 15]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "2_servants_quarters": {
+      "sourceId": "2_servants_quarters",
+      "label": "仆役宿舍",
+      "default": "east",
+      "area": "庭园",
+      "intro": "倾塌的石墙间伸出一截焦黑的炉管。",
+      "center": [
+        1324,
+        2392
+      ],
+      "exits": {
+        "1_gate": "fork",
+        "9_well": "back_path"
+      },
+      "views": {
+        "north": {
+          "asset": "view_2_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "back_path",
+              "label": "宅后小径",
+              "shapes": [
+                [81, 58, 9, 21]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_2_east",
+          "masks": [
+            {
+              "id": "e2",
+              "group": "ashes",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "ashes"
+              ],
+              "shapes": [
+                [50, 82, 18, 12]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "fork",
+              "label": "西岔路",
+              "shapes": [
+                [62, 47, 8, 19]
+              ]
+            },
+            {
+              "id": "ashes",
+              "label": "灰烬",
+              "shapes": [
+                [50, 81, 15, 10]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_2_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "fragment",
+              "label": "玻璃残片",
+              "shapes": [
+                [80, 51, 8, 12]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_2_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "stove",
+              "label": "铁炉",
+              "shapes": [
+                [66, 68, 11, 21]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "3a_south_lawn": {
+      "sourceId": "3a_entry",
+      "label": "宅邸门廊",
+      "default": "north",
+      "area": "庭园",
+      "intro": "鱼鳞瓦下，绿色木纹一直爬上门楣。",
+      "center": [
+        2062,
+        2138
+      ],
+      "exits": {
+        "1_gate": "trail",
+        "3b_gardens": "front",
+        "5_kitchen": "window"
+      },
+      "views": {
+        "north": {
+          "asset": "view_3a_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "window",
+              "label": "窄窗",
+              "shapes": [
+                [25, 56, 4, 14]
+              ]
+            },
+            {
+              "id": "front",
+              "label": "褪红双扉",
+              "shapes": [
+                [50, 62, 11, 22]
+              ]
+            },
+            {
+              "id": "crest",
+              "label": "家徽",
+              "shapes": [
+                [50, 31, 4, 7]
+              ]
+            },
+            {
+              "id": "shutters",
+              "label": "楼上百叶窗",
+              "shapes": [
+                [50, 12, 23, 10]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_3a_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "bay",
+              "label": "楼上凸窗",
+              "shapes": [
+                [61, 30, 14, 18]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_3a_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "trail",
+              "label": "林荫道",
+              "shapes": [
+                [50, 65, 12, 20]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_3a_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "stage_view",
+              "label": "露天剧场与井",
+              "shapes": [
+                [10, 57, 6, 7]
+              ]
+            },
+            {
+              "id": "well_view",
+              "label": "庭井",
+              "shapes": [
+                [92, 55, 6, 10]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "3b_gardens": {
+      "sourceId": "3b_vestibule",
+      "label": "前厅",
+      "default": "west",
+      "area": "一楼",
+      "intro": "苍白的皮革缝隙里探出浅蓝苔丝。",
+      "center": [
+        2050,
+        2000
+      ],
+      "exits": {
+        "3a_south_lawn": "front",
+        "4_ballroom": "foyer"
+      },
+      "views": {
+        "north": {
+          "asset": "view_3b_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "foyer",
+              "label": "短廊",
+              "shapes": [
+                [50, 46, 13, 24]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_3b_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "crack",
+              "label": "裂纹镜",
+              "shapes": [
+                [50, 40, 11, 25]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_3b_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "front",
+              "label": "褪红双扉",
+              "shapes": [
+                [50, 48, 16, 31]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_3b_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "couch",
+              "label": "皮沙发",
+              "shapes": [
+                [50, 66, 19, 15]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "4_ballroom": {
+      "sourceId": "4_ballroom",
+      "label": "舞厅",
+      "default": "north",
+      "area": "一楼",
+      "intro": "舞者在拼花地面上伸出一只手。",
+      "center": [
+        2049,
+        1842
+      ],
+      "exits": {
+        "3b_gardens": "foyer",
+        "5_kitchen": "west_exit",
+        "8_western_hall": "gallery",
+        "12_dining_room": "grand"
+      },
+      "views": {
+        "north": {
+          "asset": "view_4_north",
+          "masks": [
+            {
+              "id": "n2",
+              "group": "vines",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "vines"
+              ],
+              "shapes": [
+                [50, 13, 19, 13],
+                [50, 24, 12, 10]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "gallery",
+              "label": "木廊",
+              "shapes": [
+                [50, 60, 14, 19]
+              ]
+            },
+            {
+              "id": "vines",
+              "label": "吊灯藤蔓",
+              "shapes": [
+                [50, 14, 15, 12]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_4_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "grand",
+              "label": "大阶梯",
+              "shapes": [
+                [42, 55, 27, 22]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_4_south",
+          "masks": [
+            {
+              "id": "s2",
+              "group": "mosaic",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "mosaic"
+              ],
+              "shapes": [
+                [48, 76, 26, 18]
+              ],
+              "radius": 6,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": false
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "foyer",
+              "label": "短廊",
+              "shapes": [
+                [50, 41, 8, 16]
+              ]
+            },
+            {
+              "id": "mosaic",
+              "label": "舞者镶嵌画",
+              "shapes": [
+                [49, 75, 25, 16]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_4_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "west_exit",
+              "label": "西侧门洞",
+              "shapes": [
+                [24, 53, 9, 18]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "5_kitchen": {
+      "sourceId": "5_kitchen",
+      "label": "厨房",
+      "default": "south",
+      "area": "一楼",
+      "intro": "金属水槽旁堆着湿漉漉的青苔。",
+      "center": [
+        1500,
+        1782
+      ],
+      "exits": {
+        "3a_south_lawn": "window",
+        "4_ballroom": "west_exit",
+        "6_workshop": "service"
+      },
+      "views": {
+        "north": {
+          "asset": "view_5_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "service",
+              "label": "踏痕旁的门",
+              "shapes": [
+                [54, 59, 9, 19]
+              ]
+            },
+            {
+              "id": "ceiling",
+              "label": "顶镜",
+              "shapes": [
+                [50, 11, 20, 10]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_5_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "west_exit",
+              "label": "西侧门洞",
+              "shapes": [
+                [56, 51, 12, 25]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_5_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "window",
+              "label": "窄窗",
+              "shapes": [
+                [51, 35, 5, 20]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_5_west",
+          "masks": [
+            {
+              "id": "w1",
+              "group": "heap",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "heap"
+              ],
+              "shapes": [
+                [51, 73, 23, 19],
+                [50, 61, 11, 12]
+              ],
+              "radius": 6,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": false
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "heap",
+              "label": "苔丘",
+              "shapes": [
+                [51, 71, 20, 16]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "6_workshop": {
+      "sourceId": "6_workshop",
+      "label": "工坊",
+      "default": "west",
+      "area": "一楼",
+      "intro": "长桌中央立着一口空缸。",
+      "center": [
+        1588,
+        1211
+      ],
+      "exits": {
+        "5_kitchen": "service",
+        "7_greenhouse": "glass",
+        "9_well": "garden"
+      },
+      "views": {
+        "north": {
+          "asset": "view_6_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "garden",
+              "label": "庭院小门",
+              "shapes": [
+                [86, 51, 8, 29]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_6_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "glass",
+              "label": "玻璃门",
+              "shapes": [
+                [18, 49, 10, 30]
+              ]
+            },
+            {
+              "id": "vat",
+              "label": "空缸与瓶架",
+              "shapes": [
+                [84, 45, 12, 14]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_6_south",
+          "masks": [
+            {
+              "id": "s2",
+              "group": "journal",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "journal"
+              ],
+              "shapes": [
+                [47, 74, 13, 14]
+              ],
+              "radius": 6,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": false
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "service",
+              "label": "踏痕旁的门",
+              "shapes": [
+                [87, 49, 8, 28]
+              ]
+            },
+            {
+              "id": "journal",
+              "label": "破旧笔记",
+              "shapes": [
+                [47, 74, 10, 10]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_6_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "cabinet",
+              "label": "三十只抽屉",
+              "shapes": [
+                [51, 46, 16, 31]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "7_greenhouse": {
+      "sourceId": "7_greenhouse",
+      "label": "温室",
+      "default": "east",
+      "area": "一楼",
+      "intro": "光斑落在羊皮罩上，花香里泛着酸意。",
+      "center": [
+        2032,
+        1204
+      ],
+      "exits": {
+        "6_workshop": "glass",
+        "8_western_hall": "bend"
+      },
+      "views": {
+        "north": {
+          "asset": "view_7_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "daisy",
+              "label": "黄花紫叶",
+              "shapes": [
+                [53, 47, 13, 11]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_7_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "sheets",
+              "label": "窗下床单",
+              "shapes": [
+                [76, 43, 3, 11]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_7_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "bend",
+              "label": "窄廊",
+              "shapes": [
+                [53, 54, 8, 26]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_7_west",
+          "masks": [
+            {
+              "id": "w2",
+              "group": "shroud",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "shroud"
+              ],
+              "shapes": [
+                [22, 56, 8, 11]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "glass",
+              "label": "玻璃门",
+              "shapes": [
+                [86, 51, 7, 29]
+              ]
+            },
+            {
+              "id": "shroud",
+              "label": "羊皮罩",
+              "shapes": [
+                [22, 56, 6, 8]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "8_western_hall": {
+      "sourceId": "8_western_hall",
+      "label": "西廊",
+      "default": "north",
+      "area": "一楼",
+      "intro": "两端的绿光在急弯处断开。",
+      "center": [
+        2032,
+        1564
+      ],
+      "exits": {
+        "7_greenhouse": "bend",
+        "4_ballroom": "gallery",
+        "11_hall_of_rooms": "narrow"
+      },
+      "views": {
+        "north": {
+          "asset": "view_8_north",
+          "masks": [
+            {
+              "id": "n2",
+              "group": "blind",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "blind"
+              ],
+              "shapes": [
+                [36, 79, 9, 15]
+              ],
+              "radius": 6,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": false
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "bend",
+              "label": "窄廊",
+              "shapes": [
+                [22, 53, 7, 22]
+              ]
+            },
+            {
+              "id": "blind",
+              "label": "磨损的转角",
+              "shapes": [
+                [36, 79, 7, 12]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_8_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "narrow",
+              "label": "窄阶梯",
+              "shapes": [
+                [55, 48, 10, 25]
+              ]
+            },
+            {
+              "id": "east_mirror",
+              "label": "东端镜",
+              "shapes": [
+                [83, 40, 6, 25]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_8_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "gallery",
+              "label": "木廊",
+              "shapes": [
+                [50, 44, 18, 31]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_8_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "west_mirror",
+              "label": "西端镜",
+              "shapes": [
+                [50, 37, 10, 26]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "9_well": {
+      "sourceId": "9_well",
+      "label": "庭井",
+      "default": "north",
+      "area": "庭园",
+      "intro": "木桶在井绳上轻轻晃动。",
+      "center": [
+        1556,
+        715
+      ],
+      "exits": {
+        "2_servants_quarters": "back_path",
+        "6_workshop": "garden",
+        "10_theater": "stage_path",
+        "18_tomb": "copse",
+        "16_yellow_room": "sheets"
+      },
+      "views": {
+        "north": {
+          "asset": "view_9_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "copse",
+              "label": "树丛小径",
+              "shapes": [
+                [32, 60, 10, 16]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_9_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "sheets",
+              "label": "窗下床单",
+              "shapes": [
+                [69, 65, 4, 20]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_9_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "back_path",
+              "label": "宅后小径",
+              "shapes": [
+                [22, 59, 9, 16]
+              ]
+            },
+            {
+              "id": "garden",
+              "label": "庭院小门",
+              "shapes": [
+                [88, 52, 7, 21]
+              ]
+            },
+            {
+              "id": "bucket",
+              "label": "井绳与桶",
+              "shapes": [
+                [47, 52, 4, 8]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_9_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "stage_path",
+              "label": "林间入口",
+              "shapes": [
+                [64, 41, 15, 18]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "10_theater": {
+      "sourceId": "10_theater",
+      "label": "露天剧场",
+      "default": "west",
+      "area": "庭园",
+      "intro": "红幕前的木椅围成半圈。",
+      "center": [
+        822,
+        720
+      ],
+      "exits": {
+        "9_well": "stage_path"
+      },
+      "views": {
+        "north": {
+          "asset": "view_10_north",
+          "masks": [],
+          "hotspots": []
+        },
+        "east": {
+          "asset": "view_10_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "stage_path",
+              "label": "林间入口",
+              "shapes": [
+                [86, 52, 7, 14]
+              ]
+            },
+            {
+              "id": "prism",
+              "label": "斜悬棱镜",
+              "shapes": [
+                [86, 24, 5, 8]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_10_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "chairs",
+              "label": "弧形座椅",
+              "shapes": [
+                [51, 72, 32, 22]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_10_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "stage",
+              "label": "红幕舞台",
+              "shapes": [
+                [50, 43, 24, 24]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "18_tomb": {
+      "sourceId": "11_glade",
+      "label": "林间空地",
+      "default": "north",
+      "area": "庭园",
+      "intro": "石头上连一星苔斑也没有。",
+      "center": [
+        1582,
+        372
+      ],
+      "exits": {
+        "9_well": "copse"
+      },
+      "views": {
+        "north": {
+          "asset": "view_11_north",
+          "masks": [
+            {
+              "id": "n2",
+              "group": "soil",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "soil"
+              ],
+              "shapes": [
+                [50, 80, 23, 13]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "rocks",
+              "label": "石堆",
+              "shapes": [
+                [52, 77, 24, 12]
+              ]
+            },
+            {
+              "id": "soil",
+              "label": "黝黑的泥土",
+              "shapes": [
+                [50, 80, 19, 10]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_11_east",
+          "masks": [],
+          "hotspots": []
+        },
+        "south": {
+          "asset": "view_11_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "copse",
+              "label": "树丛小径",
+              "shapes": [
+                [63, 60, 11, 14]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_11_west",
+          "masks": [],
+          "hotspots": []
+        }
+      }
+    },
+    "12_dining_room": {
+      "sourceId": "12_dining_room",
+      "label": "餐厅",
+      "default": "south",
+      "area": "二楼",
+      "intro": "一张空桌几乎占满厅堂。",
+      "center": [
+        2578,
+        1817
+      ],
+      "exits": {
+        "4_ballroom": "grand",
+        "11_hall_of_rooms": "landing"
+      },
+      "views": {
+        "north": {
+          "asset": "view_12_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "landing",
+              "label": "黄色过道",
+              "shapes": [
+                [87, 47, 8, 18]
+              ]
+            },
+            {
+              "id": "chandelier",
+              "label": "空吊灯",
+              "shapes": [
+                [50, 30, 14, 9]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_12_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "busts",
+              "label": "六尊雕像",
+              "shapes": [
+                [50, 49, 34, 9]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_12_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "bays",
+              "label": "南向凸窗",
+              "shapes": [
+                [50, 39, 33, 19]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_12_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "grand",
+              "label": "大阶梯",
+              "shapes": [
+                [70, 72, 13, 12]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "11_hall_of_rooms": {
+      "sourceId": "13_hall_of_rooms",
+      "label": "彩门长廊",
+      "default": "east",
+      "area": "二楼",
+      "intro": "潮湿的黄墙分向三扇颜色不同的门。",
+      "center": [
+        2577,
+        1292
+      ],
+      "exits": {
+        "8_western_hall": "narrow",
+        "12_dining_room": "landing",
+        "15_blue_room": "blue",
+        "14_red_room": "red",
+        "16_yellow_room": "yellow",
+        "17_library": "books"
+      },
+      "views": {
+        "north": {
+          "asset": "view_13_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "books",
+              "label": "书架旁的门",
+              "shapes": [
+                [52, 52, 11, 29]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_13_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "blue",
+              "label": "蓝门",
+              "shapes": [
+                [27, 52, 8, 31]
+              ]
+            },
+            {
+              "id": "red",
+              "label": "红门",
+              "shapes": [
+                [74, 52, 8, 31]
+              ]
+            },
+            {
+              "id": "broom",
+              "label": "倒置扫帚",
+              "shapes": [
+                [59, 59, 4, 20]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_13_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "landing",
+              "label": "黄色过道",
+              "shapes": [
+                [66, 55, 15, 26]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_13_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "narrow",
+              "label": "窄阶梯",
+              "shapes": [
+                [13, 61, 8, 19]
+              ]
+            },
+            {
+              "id": "yellow",
+              "label": "黄门",
+              "shapes": [
+                [86, 52, 8, 28]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "14_red_room": {
+      "sourceId": "14_red_room",
+      "label": "红房",
+      "default": "west",
+      "area": "二楼",
+      "intro": "一排小像整齐地站在矮柜上。",
+      "center": [
+        2828,
+        1405
+      ],
+      "exits": {
+        "11_hall_of_rooms": "red"
+      },
+      "views": {
+        "north": {
+          "asset": "view_14_north",
+          "masks": [],
+          "hotspots": []
+        },
+        "east": {
+          "asset": "view_14_east",
+          "masks": [
+            {
+              "id": "e1",
+              "group": "privy",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "privy"
+              ],
+              "shapes": [
+                [90, 80, 8, 10]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "privy",
+              "label": "木厕",
+              "shapes": [
+                [90, 80, 7, 10]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_14_south",
+          "masks": [],
+          "hotspots": []
+        },
+        "west": {
+          "asset": "view_14_west",
+          "masks": [
+            {
+              "id": "w2",
+              "group": "figure",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "figure"
+              ],
+              "shapes": [
+                [76, 40, 5, 15]
+              ],
+              "radius": 6,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": false
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "red",
+              "label": "红门",
+              "shapes": [
+                [17, 52, 9, 31]
+              ]
+            },
+            {
+              "id": "figure",
+              "label": "羊眼小像",
+              "shapes": [
+                [76, 40, 4, 13]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "15_blue_room": {
+      "sourceId": "15_blue_room",
+      "label": "蓝房",
+      "default": "north",
+      "area": "二楼",
+      "intro": "床单平整，北墙立着一面高镜。",
+      "center": [
+        2819,
+        1236
+      ],
+      "exits": {
+        "11_hall_of_rooms": "blue",
+        "13_private_chambers": "passage"
+      },
+      "views": {
+        "north": {
+          "asset": "view_15_north",
+          "masks": [
+            {
+              "id": "n1",
+              "group": "passage",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "passage"
+              ],
+              "shapes": [
+                [79, 58, 2, 30]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "passage",
+              "label": "木框",
+              "shapes": [
+                [79, 58, 2, 21]
+              ],
+              "requires": "passage.blue_private"
+            },
+            {
+              "id": "frame",
+              "label": "穿衣镜",
+              "shapes": [
+                [71, 45, 5, 23]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_15_east",
+          "masks": [
+            {
+              "id": "e1",
+              "group": "bed",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "bed"
+              ],
+              "shapes": [
+                [62, 69, 18, 12]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "bed",
+              "label": "整洁床铺",
+              "shapes": [
+                [65, 70, 15, 9]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_15_south",
+          "masks": [],
+          "hotspots": []
+        },
+        "west": {
+          "asset": "view_15_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "blue",
+              "label": "蓝门",
+              "shapes": [
+                [81, 53, 9, 28]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "16_yellow_room": {
+      "sourceId": "16_yellow_room",
+      "label": "黄房",
+      "default": "west",
+      "area": "二楼",
+      "intro": "西窗敞开，玩具散落在干净的地板上。",
+      "center": [
+        2332,
+        1237
+      ],
+      "exits": {
+        "9_well": "sheets",
+        "11_hall_of_rooms": "yellow"
+      },
+      "views": {
+        "north": {
+          "asset": "view_16_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "model",
+              "label": "玩具屋",
+              "shapes": [
+                [50, 44, 11, 18]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_16_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "yellow",
+              "label": "黄门",
+              "shapes": [
+                [81, 50, 10, 30]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_16_south",
+          "masks": [],
+          "hotspots": []
+        },
+        "west": {
+          "asset": "view_16_west",
+          "masks": [
+            {
+              "id": "w3",
+              "group": "diary",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "diary"
+              ],
+              "shapes": [
+                [18, 78, 10, 8]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "sheets",
+              "label": "窗下床单",
+              "shapes": [
+                [89, 63, 7, 8]
+              ]
+            },
+            {
+              "id": "glasshouse",
+              "label": "温室与井边树林",
+              "shapes": [
+                [81, 50, 7, 8]
+              ]
+            },
+            {
+              "id": "diary",
+              "label": "光床垫",
+              "shapes": [
+                [18, 78, 6, 5]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "17_library": {
+      "sourceId": "17_library",
+      "label": "藏书室",
+      "default": "west",
+      "area": "二楼",
+      "intro": "朽坏的书架间露出一角书桌。",
+      "center": [
+        2844,
+        780
+      ],
+      "exits": {
+        "11_hall_of_rooms": "books",
+        "13_private_chambers": "suite"
+      },
+      "views": {
+        "north": {
+          "asset": "view_17_north",
+          "masks": [
+            {
+              "id": "n1",
+              "group": "shelves",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "shelves"
+              ],
+              "shapes": [
+                [51, 54, 19, 21]
+              ],
+              "radius": 6,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": false
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "shelves",
+              "label": "书架",
+              "shapes": [
+                [51, 54, 17, 19]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_17_east",
+          "masks": [],
+          "hotspots": []
+        },
+        "south": {
+          "asset": "view_17_south",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "books",
+              "label": "书架旁的门",
+              "shapes": [
+                [19, 52, 7, 25]
+              ]
+            },
+            {
+              "id": "suite",
+              "label": "内室门",
+              "shapes": [
+                [82, 53, 7, 25]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_17_west",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "desk",
+              "label": "书桌与墨水",
+              "shapes": [
+                [43, 64, 24, 9]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "13_private_chambers": {
+      "sourceId": "18_private_chambers",
+      "label": "私人寝室",
+      "default": "south",
+      "area": "二楼",
+      "intro": "垂帘挡住了东窗，长镜缺了一角。",
+      "center": [
+        3099,
+        1123
+      ],
+      "exits": {
+        "17_library": "suite",
+        "15_blue_room": "passage"
+      },
+      "views": {
+        "north": {
+          "asset": "view_18_north",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "suite",
+              "label": "内室门",
+              "shapes": [
+                [88, 50, 7, 23]
+              ]
+            }
+          ]
+        },
+        "east": {
+          "asset": "view_18_east",
+          "masks": [],
+          "hotspots": [
+            {
+              "id": "curtain",
+              "label": "帘下书桌",
+              "shapes": [
+                [60, 42, 8, 23]
+              ]
+            }
+          ]
+        },
+        "south": {
+          "asset": "view_18_south",
+          "masks": [
+            {
+              "id": "s1",
+              "group": "passage",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "passage"
+              ],
+              "shapes": [
+                [96, 52, 2, 29]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            },
+            {
+              "id": "s3",
+              "group": "switch",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "switch"
+              ],
+              "shapes": [
+                [89, 69, 5, 8]
+              ],
+              "radius": 6,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": false
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "passage",
+              "label": "木框",
+              "shapes": [
+                [96, 52, 2, 21]
+              ],
+              "requires": "passage.blue_private"
+            },
+            {
+              "id": "scry",
+              "label": "无影长镜",
+              "shapes": [
+                [12, 40, 7, 26]
+              ]
+            },
+            {
+              "id": "switch",
+              "label": "搁架",
+              "shapes": [
+                [89, 69, 4, 6]
+              ]
+            }
+          ]
+        },
+        "west": {
+          "asset": "view_18_west",
+          "masks": [
+            {
+              "id": "w1",
+              "group": "shard",
+              "state": "blur",
+              "alias": "模糊的轮廓",
+              "covers": [
+                "shard"
+              ],
+              "shapes": [
+                [77, 47, 5, 6]
+              ],
+              "radius": 1.5,
+              "softness": 0.48,
+              "label": "遮挡区域",
+              "physicalCover": true
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "shard",
+              "label": "床上轮廓",
+              "shapes": [
+                [77, 47, 3, 4]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mirrors": {
+    "3b_gardens": {
+      "normal": "view_3b_west"
+    },
+    "4_ballroom": {
+      "normal": "view_4_east"
+    },
+    "7_greenhouse": {
+      "normal": "view_7_east"
+    },
+    "12_dining_room": {
+      "normal": "view_12_west"
+    },
+    "11_hall_of_rooms": {
+      "normal": "view_13_east"
+    },
+    "14_red_room": {
+      "normal": "view_14_north"
+    },
+    "16_yellow_room": {
+      "normal": "view_16_west"
+    },
+    "17_library": {
+      "normal": "view_17_west"
+    },
+    "5_kitchen": {
+      "top_down": "inspection_top_down"
+    },
+    "8_western_hall": {
+      "from_west": "inspection_from_west",
+      "from_east": "inspection_from_east"
+    }
+  },
+  "commissions": [
+    {
+      "id": "milo",
+      "title": "米洛女士的委托",
+      "text": "找回安娜的私人物品并查明最后行踪。每人一百金币。"
+    },
+    {
+      "id": "ravens",
+      "title": "白鸦的请求",
+      "text": "找到疗法并制止安息村的疫情。全队五百金币，另欠一次人情。"
+    }
+  ]
+}

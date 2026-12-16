@@ -1,0 +1,9 @@
+{
+  "schema":1,"id":"freeform-book","version":"1.0.0","title":"空白页","locale":"zh-CN",
+  "public":{"players":{"min":1,"max":2},"synopsis":"谁会写下最后一句？"},
+  "credits":{"byline":"Fixture authors","licenseLabel":"CC0","license":"CC0-1.0","attribution":"ATTRIBUTION.md","distribution":"personal"},
+  "allowDownload":true,"stamps":["star"],
+  "ruleset":{"id":"narrative_freeform","version":"1.0.0"},"chargen":{"policy":"pregen_only"},
+  "cast":"cast.json","world":"world.json","assets":"assets/index.json","keeper":"keeper/AGENTS.md",
+  "capabilities":[{"id":"echo","v":1,"slots":["viewport-action"]}]
+}

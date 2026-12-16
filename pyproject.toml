@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "story-books"
+version = "2.0.0"
+description = "story-books (故事书) — Five-layer decoupled tabletop interactive storybook engine & autonomous AI Keeper platform."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"storybooks.platform" = ["schema.sql"]
+"storybooks.rulesets" = ["*/descriptor.json", "*/keeper/AGENTS.md"]

@@ -1,0 +1,31 @@
+{
+  "id": "commissions",
+  "v": 1,
+  "phases": [
+    "reading"
+  ],
+  "permission": "active_reader_at_frontier",
+  "slots": [
+    {
+      "name": "drawer-tab",
+      "component": "list",
+      "label": "委托"
+    }
+  ],
+  "effects": {
+    "deliver": {
+      "hook": true,
+      "input": {
+        "required": [
+          "seat",
+          "hook"
+        ],
+        "properties": {
+          "seat": "text",
+          "hook": "text",
+          "outbreak_stopped": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+ "pen":{"archetype":"writer","public":{"name":"墨"},"sheet":{"name":"墨"},"binding":{"background":"你认识白羽。","assets":["letter"],"items":["pen"]}},
+ "paper":{"archetype":"reader","public":{"name":"纸"},"sheet":{"name":"纸"},"binding":{"background":"你喜欢读书。"}}
+}

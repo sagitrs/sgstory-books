@@ -1,0 +1,10 @@
+{
+ "start":"desk","opening":[{"type":"decision","text":"纸上空无一字。"}],
+ "items":{"pen":{"label":"笔"}},"facts":{"echoed":false},
+ "secrets":{"word":["蓝宝石"]},"subjects":{"bird":["白羽","小白"]},
+ "scenes":{
+  "desk":{"label":"书桌","default":"东","views":{"东":{"masks":[{"id":"veil","group":"all","state":"fog","shapes":[[50,50,10,20]]}],
+    "hotspots":[{"id":"note","label":"信纸","shapes":[[50,50,2,2]]}]},"西":{}}},
+  "shelf":{"label":"书架","default":"南","views":{"南":{}}}
+ }
+}

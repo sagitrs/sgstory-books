@@ -1,0 +1,319 @@
+{
+  "erin": {
+    "archetype": "herbalist",
+    "public": {
+      "name": "艾琳·维尔",
+      "occupation": "草药师",
+      "strengths": [
+        "草药学",
+        "医学",
+        "自然学",
+        "侦查"
+      ],
+      "summary": "她常沿溪采药，认得河岸上每一种野草。",
+      "portrait": "portrait_erin"
+    },
+    "sheet": {
+      "name": "艾琳·维尔",
+      "hp": 11,
+      "max_hp": 11,
+      "san": 70,
+      "max_san": 70,
+      "mp": 14,
+      "max_mp": 14,
+      "luck": 55,
+      "attributes": {
+        "力量": 40,
+        "体质": 60,
+        "体型": 50,
+        "敏捷": 55,
+        "外貌": 50,
+        "智力": 80,
+        "意志": 70,
+        "教育": 75
+      },
+      "conditions": [],
+      "max_luck": 100,
+      "skills": {
+        "草药学": 80,
+        "医学": 65,
+        "自然学": 70,
+        "侦查": 55,
+        "聆听": 20,
+        "灵感": 80,
+        "敏捷": 55,
+        "意志": 70
+      }
+    },
+    "binding": {
+      "subject": "erin",
+      "background": "未寄出的回信 · 村里来信说师父也开始咳嗽。我要找到他当年未能带回的研究记录。",
+      "gender": "女",
+      "age": 32,
+      "items": [
+        "lamp",
+        "shears",
+        "food",
+        "herbs",
+        "lens"
+      ],
+      "assets": [
+        "item_lamp",
+        "item_shears",
+        "item_food",
+        "item_herbs",
+        "item_lens"
+      ],
+      "tags": [
+        "qualified_herbalist"
+      ],
+      "knowledge": [
+        "exploration",
+        "background.erin",
+        "item.lamp",
+        "item.shears",
+        "item.food",
+        "item.herbs",
+        "item.lens"
+      ]
+    }
+  },
+  "roland": {
+    "archetype": "ranger",
+    "public": {
+      "name": "罗兰·阿什",
+      "occupation": "白鸦巡林人",
+      "strengths": [
+        "追踪",
+        "攀爬",
+        "潜行",
+        "聆听"
+      ],
+      "summary": "他熟悉北林的兽径，也能从折枝读出行迹。",
+      "portrait": "portrait_roland"
+    },
+    "sheet": {
+      "name": "罗兰·阿什",
+      "hp": 13,
+      "max_hp": 13,
+      "san": 60,
+      "max_san": 60,
+      "mp": 12,
+      "max_mp": 12,
+      "luck": 60,
+      "attributes": {
+        "力量": 75,
+        "体质": 70,
+        "体型": 65,
+        "敏捷": 75,
+        "外貌": 40,
+        "智力": 60,
+        "意志": 60,
+        "教育": 50
+      },
+      "conditions": [],
+      "max_luck": 100,
+      "skills": {
+        "追踪": 75,
+        "攀爬": 70,
+        "潜行": 65,
+        "聆听": 65,
+        "侦查": 25,
+        "灵感": 60,
+        "敏捷": 75,
+        "意志": 60
+      }
+    },
+    "binding": {
+      "subject": "roland",
+      "background": "断流的溪谷 · 我曾向白鸦发誓守护林地。最近连鹿群都绕开了庄园下游的溪流。",
+      "gender": "男",
+      "age": 36,
+      "items": [
+        "lamp",
+        "shears",
+        "food",
+        "rope",
+        "whistle"
+      ],
+      "assets": [
+        "item_lamp",
+        "item_shears",
+        "item_food",
+        "item_rope",
+        "item_whistle"
+      ],
+      "tags": [
+        "ranger"
+      ],
+      "knowledge": [
+        "exploration",
+        "background.roland",
+        "item.lamp",
+        "item.shears",
+        "item.food",
+        "item.rope",
+        "item.whistle"
+      ]
+    }
+  },
+  "cecilia": {
+    "archetype": "genealogist",
+    "public": {
+      "name": "塞西莉亚·莫尔",
+      "occupation": "家谱学者",
+      "strengths": [
+        "历史",
+        "图书馆",
+        "神秘学",
+        "说服"
+      ],
+      "summary": "她专研旧家族的谱牒，习惯从纸张和笔迹寻找线索。",
+      "portrait": "portrait_cecilia"
+    },
+    "sheet": {
+      "name": "塞西莉亚·莫尔",
+      "hp": 10,
+      "max_hp": 10,
+      "san": 75,
+      "max_san": 75,
+      "mp": 15,
+      "max_mp": 15,
+      "luck": 45,
+      "attributes": {
+        "力量": 35,
+        "体质": 50,
+        "体型": 50,
+        "敏捷": 55,
+        "外貌": 70,
+        "智力": 80,
+        "意志": 75,
+        "教育": 85
+      },
+      "conditions": [],
+      "max_luck": 100,
+      "skills": {
+        "历史": 80,
+        "图书馆": 75,
+        "神秘学": 65,
+        "说服": 65,
+        "侦查": 25,
+        "聆听": 20,
+        "灵感": 80,
+        "敏捷": 55,
+        "意志": 75
+      }
+    },
+    "binding": {
+      "subject": "cecilia",
+      "background": "空白的一页 · 米洛家的家谱里有一页被撕走了。我认得装订线上特殊的红绿丝结。",
+      "gender": "女",
+      "age": 43,
+      "items": [
+        "lamp",
+        "shears",
+        "food",
+        "book",
+        "ink"
+      ],
+      "assets": [
+        "item_lamp",
+        "item_shears",
+        "item_food",
+        "item_book",
+        "item_ink"
+      ],
+      "tags": [
+        "genealogist"
+      ],
+      "knowledge": [
+        "exploration",
+        "background.cecilia",
+        "item.lamp",
+        "item.shears",
+        "item.food",
+        "item.book",
+        "item.ink"
+      ]
+    }
+  },
+  "thomas": {
+    "archetype": "mechanic",
+    "public": {
+      "name": "托马斯·芬奇",
+      "occupation": "剧场机械师",
+      "strengths": [
+        "机械维修",
+        "巧手",
+        "侦查",
+        "技艺（舞台）"
+      ],
+      "summary": "他在剧场的绳索与滑轮间长大，擅长修复老机关。",
+      "portrait": "portrait_thomas"
+    },
+    "sheet": {
+      "name": "托马斯·芬奇",
+      "hp": 12,
+      "max_hp": 12,
+      "san": 55,
+      "max_san": 55,
+      "mp": 11,
+      "max_mp": 11,
+      "luck": 65,
+      "attributes": {
+        "力量": 65,
+        "体质": 60,
+        "体型": 60,
+        "敏捷": 70,
+        "外貌": 55,
+        "智力": 70,
+        "意志": 55,
+        "教育": 65
+      },
+      "conditions": [],
+      "max_luck": 100,
+      "skills": {
+        "机械维修": 75,
+        "巧手": 70,
+        "侦查": 65,
+        "技艺（舞台）": 70,
+        "聆听": 20,
+        "灵感": 70,
+        "敏捷": 70,
+        "意志": 55
+      }
+    },
+    "binding": {
+      "subject": "thomas",
+      "background": "父亲的工单 · 父亲曾为庄园修过露天剧场，回家后再也不肯谈起那里的灯光。",
+      "gender": "男",
+      "age": 27,
+      "items": [
+        "lamp",
+        "shears",
+        "food",
+        "tools",
+        "cord"
+      ],
+      "assets": [
+        "item_lamp",
+        "item_shears",
+        "item_food",
+        "item_tools",
+        "item_cord"
+      ],
+      "tags": [
+        "mechanic"
+      ],
+      "knowledge": [
+        "exploration",
+        "background.thomas",
+        "item.lamp",
+        "item.shears",
+        "item.food",
+        "item.tools",
+        "item.cord"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "reflection",
+  "v": 1,
+  "phases": [
+    "reading"
+  ],
+  "permission": "active_reader_at_frontier",
+  "slots": [
+    {
+      "name": "viewport-action",
+      "component": "button",
+      "label": "窥镜"
+    },
+    {
+      "name": "inspector-modal",
+      "component": "plate-picker",
+      "label": "窥镜",
+      "fallback": "captioned-list"
+    }
+  ],
+  "effects": {
+    "heal": {
+      "hook": true,
+      "input": {
+        "required": [
+          "seat"
+        ],
+        "properties": {
+          "seat": "text"
+        }
+      }
+    }
+  },
+  "requires": "mirror.network",
+  "read": {
+    "input": {
+      "required": [
+        "target",
+        "angle"
+      ],
+      "properties": {
+        "target": "handle",
+        "angle": "handle"
+      }
+    },
+    "output": "inspection.v1"
+  },
+  "content": {
+    "title": "窥镜",
+    "caption": "选择镜面与视角。"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "recognition",
+  "v": 1,
+  "phases": [
+    "reading"
+  ],
+  "permission": "active_reader_at_frontier",
+  "slots": [
+    {
+      "name": "entry-transform",
+      "component": "notice",
+      "label": "记忆"
+    }
+  ],
+  "effects": {
+    "drink": {
+      "hook": true,
+      "input": {
+        "required": [
+          "seat"
+        ],
+        "properties": {
+          "seat": "text"
+        }
+      }
+    },
+    "forget": {
+      "hook": true,
+      "input": {
+        "required": [
+          "subject"
+        ],
+        "properties": {
+          "subject": "text",
+          "reader": "text"
+        }
+      }
+    }
+  }
+}

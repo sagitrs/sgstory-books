@@ -1,0 +1,19 @@
+[Unit]
+Description=story-books Option A Pull-Only AI Keeper Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/paseo/story-books-prod/app
+Environment=PYTHONPATH=/home/paseo/story-books-prod/app/src
+Environment=HTTP_PROXY=socks5h://127.0.0.1:1080
+Environment=HTTPS_PROXY=socks5h://127.0.0.1:1080
+Environment=ALL_PROXY=socks5h://127.0.0.1:1080
+Environment=NO_PROXY=127.0.0.1,localhost
+ExecStart=/usr/bin/python3 -B /home/paseo/story-books-prod/app/keeper/agent_worker.py /home/paseo/story-books-prod/agent_worker.json
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

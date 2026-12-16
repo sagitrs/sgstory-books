@@ -1,15 +1,30 @@
-# ── 产物面（本地/CI 构建；✗ 入仓）──
-# ★`#1879`：**整个故事根下的 html 都算产物**（原只盖 `babel-trial.html` ⇒ `babel-a.html` 那类改名产物**溜进过仓** ✗）
-stories/babel/*.html
-site/                                   # Pages 产物目录（`trial.yml` 的 Assemble 步生成；✗ 入仓）
-dist/
-build/
-# ── 依赖与临时件 ──
-node_modules
+# Local / private overlays (e.g. non-CC licensed scenario packs & private archives)
+books.local/
+tests/local/
+rehearsal.local/
 
-# Python 字节码缓存（模型脚本会产生）
+# Python / build / caches
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*.tar.gz
 
-# ★B 族 runner 的跑次日志（ 每跑一档写一份）——★✗ 入库（跑次产物）
-tests/b-series/.run.*.mjs.log
+# Databases, runtime state, secrets, local tools
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+.env
+.env.*
+runtime/
+secrets/
+.phase-work/
+node_modules/
+previews/
+
+# Agent / editor metadata
+.claude/
+.DS_Store

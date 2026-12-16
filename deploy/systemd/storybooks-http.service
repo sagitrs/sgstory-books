@@ -1,0 +1,24 @@
+[Unit]
+Description=story-books HTTP & SQLite Game Service
+After=network.target
+
+[Service]
+Type=simple
+User=storybooks-http
+Group=storybooks-http
+WorkingDirectory=/opt/story-books
+EnvironmentFile=/etc/story-books/http.env
+Environment=PYTHONPATH=/opt/story-books/src
+ExecStart=/usr/bin/python3 -B -m storybooks serve
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/story-books
+MemoryHigh=176M
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
