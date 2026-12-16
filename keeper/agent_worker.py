@@ -119,6 +119,33 @@ class Worker:
         self.active = set()
         self.limit = config.get("concurrency", 2)
         self.pool = ThreadPoolExecutor(max_workers=self.limit)
+        self.account_status = {
+            a["id"]: dict(
+                connected=False,
+                last_heartbeat="",
+                cursor="",
+                active_rooms=[],
+                turns_completed=0,
+                last_error="",
+            )
+            for a in self.accounts
+        }
+        self._write_summary()
+
+    def _write_summary(self):
+        with self.lock:
+            payload = dict(
+                updated_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                pid=os.getpid(),
+                protocol="option_a_v2",
+                server=self.url,
+                accounts={k: dict(v) for k, v in self.account_status.items()},
+            )
+        tmp = self.root / uid()
+        with tmp.open("x") as f:
+            os.fchmod(f.fileno(), 0o600)
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        tmp.replace(self.root / "worker_status.json")
 
     def call(self, token, path, b=None):
         if self.host:
@@ -242,11 +269,28 @@ class Worker:
             )
             self.invoke(folder, a, token, base)
             self.status(key, "finished")
+            with self.lock:
+                if account["id"] in self.account_status:
+                    self.account_status[account["id"]]["turns_completed"] += 1
+                    self.account_status[account["id"]]["last_error"] = ""
+            self._write_summary()
+            print(
+                f"[turn] ok account={account['id']} room={a['room']} gen={a['generation']} book={a['book_id']}",
+                flush=True,
+            )
         except Exception as e:
             self.status(key, type(e).__name__)
+            with self.lock:
+                if account["id"] in self.account_status:
+                    self.account_status[account["id"]]["last_error"] = type(e).__name__
+            self._write_summary()
+            print(
+                f"[turn] err account={account['id']} room={a['room']} err={type(e).__name__}",
+                flush=True,
+            )
         finally:
             with self.lock:
-                self.active.remove(key)
+                self.active.discard(key)
 
     def poll(self, account):
         cursor = ""
@@ -265,8 +309,16 @@ class Worker:
                         self.call(
                             account["token"], "invites/" + a["id"] + "/accept", {}
                         )
+                        print(
+                            f"[invite] accepted account={account['id']} room={a['room']} book={a['book_id']}",
+                            flush=True,
+                        )
                     except Exception as exc:
                         self.status((account["id"], a.get("room")), type(exc).__name__)
+                        print(
+                            f"[invite] err account={account['id']} room={a.get('room')} err={type(exc).__name__}",
+                            flush=True,
+                        )
                 for a in snap["assignments"]:
                     if (
                         a["phase"] != "in_game"
@@ -280,9 +332,26 @@ class Worker:
                             continue
                         self.active.add(key)
                         self.pool.submit(self.turn, account, a)
+                with self.lock:
+                    st = self.account_status[account["id"]]
+                    st["connected"] = True
+                    st["last_heartbeat"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                    st["cursor"] = cursor[:24]
+                    st["active_rooms"] = [a["room"] for a in snap["assignments"]]
+                    st["last_error"] = ""
+                self._write_summary()
                 self.status(account["id"], "polling")
             except Exception as e:
+                with self.lock:
+                    st = self.account_status[account["id"]]
+                    st["connected"] = False
+                    st["last_error"] = type(e).__name__
+                self._write_summary()
                 self.status(account["id"], type(e).__name__)
+                print(
+                    f"[poll] err account={account['id']} err={type(e).__name__}",
+                    flush=True,
+                )
                 time.sleep(5)
 
     def run(self):

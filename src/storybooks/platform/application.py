@@ -55,9 +55,9 @@ class Application:
                 )
             )
         if path == ["keeper-invitations"]:
-            return long_poll.invite(c, i, b)
+            return long_poll.invite(c, i, b, settings=self.settings)
         if len(path) == 3 and path[0] == "keeper-invitations" and path[2] == "cancel":
-            return long_poll.invite(c, i, b, path[1])
+            return long_poll.invite(c, i, b, path[1], settings=self.settings)
         raise Error()
 
     def create(self, c, principal, b):
@@ -185,8 +185,17 @@ class Application:
                     )
                     if not write and path[2:] == ["state"]:
                         result["tableRev"] = i["table_rev"]
+                        result["aiKeeperConfigured"] = bool(
+                            self.settings.default_keeper_account
+                            and self.settings.default_keeper_agent
+                        )
                         result["canReplace"] = bool(
-                            m["host"] and (i["mode"] == "open" or p["operator"])
+                            m["host"]
+                            and (
+                                i["mode"] == "open"
+                                or i["phase"] in tables.PREGAME
+                                or p["operator"]
+                            )
                         )
                         if result["canReplace"] and i["phase"] in tables.PREGAME:
                             allowed = c.execute(

@@ -29,6 +29,7 @@ def main(argv=None):
     token = commands.add_parser("agent-token")
     token.add_argument("account")
     token.add_argument("agent")
+    token.add_argument("--ttl", type=int, default=31536000)
     commands.add_parser("grant-operator").add_argument("principal")
     args = parser.parse_args(argv)
     settings = Settings.env()
@@ -41,7 +42,7 @@ def main(argv=None):
         presets.bootstrap(app.db, app.service, json.loads(args.config.read_text()))
     elif args.command == "agent-token":
         with app.db.writer() as c:
-            print(auth.mint(c, args.account, args.agent, ttl=86400))
+            print(auth.mint(c, args.account, args.agent, ttl=args.ttl))
     elif args.command == "grant-operator":
         with app.db.writer() as c:
             if not c.execute(

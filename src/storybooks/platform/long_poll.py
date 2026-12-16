@@ -35,7 +35,7 @@ def identity(i):
     )
 
 
-def invite(c, i, b, cancel=None):
+def invite(c, i, b, cancel=None, settings=None):
     check(i["phase"] in tables.PREGAME, 409, "started")
     if cancel:
         check(
@@ -58,6 +58,10 @@ def invite(c, i, b, cancel=None):
     key = uid()
     agent = b.get("agentId")
     account = b.get("accountId")
+    if not agent and b.get("mode") == "ai" and settings:
+        account = settings.default_keeper_account or None
+        agent = settings.default_keeper_agent or None
+        check(bool(account and agent), 422, "keeper_not_configured")
     if agent:
         plain(agent)
         plain(account)

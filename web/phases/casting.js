@@ -10,11 +10,16 @@ function status(m) {
 function rail(ctx, self) {
   const { cast, host, seat } = ctx.state
   const keeper = cast.members.some(m => m.role === 'keeper')
-  const invite = () => modal('邀请 AI 守秘人', form(
-    data => ctx.mutate(() => ctx.table('keeper-invitations', data)),
-    p('填写本桌服务端配置的守秘人账号与代号。'),
-    field('账号', input('accountId','账号', '', 100)), field('代号', input('agentId','代号','',100)),
-    submit('发出邀请')))
+  const invite = () => {
+    if (ctx.state.aiKeeperConfigured) {
+      return ctx.mutate(() => ctx.table('keeper-invitations', { mode: 'ai' }))
+    }
+    return modal('邀请 AI 守秘人', form(
+      data => ctx.mutate(() => ctx.table('keeper-invitations', data)),
+      p('填写本桌服务端配置的守秘人账号与代号。'),
+      field('账号', input('accountId','账号', '', 100)), field('代号', input('agentId','代号','',100)),
+      submit('发出邀请')))
+  }
   return div('rail', div('between', title('同桌'), small('桌号 ' + ctx.room.code)),
     cast.members.map(m => div('between',
       row(m.ready && div('seal', '印'), m.display_name, m.host ? ' · 桌主' : '', m.id === seat ? '（你）' : ''),

@@ -32,6 +32,8 @@ class Settings:
     book_dirs: tuple = (ROOT / "books", ROOT / "books.local")
     data_dir: Path = ROOT / "runtime"
     web_dir: Path = ROOT / "web"
+    default_keeper_account: str = ""
+    default_keeper_agent: str = ""
 
     @classmethod
     def env(cls):
@@ -65,4 +67,6 @@ class Settings:
             ),
             data,
             Path(get("WEB_DIR", cls.web_dir)),
+            get("DEFAULT_KEEPER_ACCOUNT", ""),
+            get("DEFAULT_KEEPER_AGENT", ""),
         )
