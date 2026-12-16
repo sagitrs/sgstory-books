@@ -1,6 +1,6 @@
 import { api, bootstrap, reader, remembered, login } from './transport.js'
 import { synopsisOf, openTable } from './store.js'
-import { h, div, row, p, btn, field, input, form, submit, modal, dismiss, report, notice } from './components/ui.js'
+import { h, div, row, p, btn, field, input, form, submit, modal, dismiss, report, notice, credits, small } from './components/ui.js'
 import { desk, invited } from './phases/desk.js'
 import { synopsis } from './phases/synopsis.js'
 import { casting } from './phases/casting.js'
@@ -40,28 +40,59 @@ function settings() {
     location.reload()
   },recovery,submit('恢复书签'))))
 }
-function header() {
-  mast.replaceChildren(btn('故事书', () => location.assign('/'), 'brand', { title: '我的书架' }),
-    live ? h('small',null,'桌号 ' + live.room.code) : '',
-    row(btn(soundOn() ? '声音 开' : '声音 关', el => {
-      toggleSound(live)
-      el.textContent = soundOn() ? '声音 开' : '声音 关'
-    }, 'link'), btn('设置', settings,'link')))
+function soundButton() {
+  return btn(soundOn() ? '声音 开' : '声音 关', () => {
+    toggleSound(live)
+    for (const button of document.querySelectorAll('.sound')) button.textContent = soundOn() ? '声音 开' : '声音 关'
+  }, 'link sound')
 }
-function mount(next, content) {
+function menu(book) {
+  return btn('菜单', () => {
+    const state = live?.state
+    modal('菜单', div('menu',
+      live && small('桌号 ' + live.room.code),
+      book && btn('ℹ 版权与署名', () => modal('创作署名与许可', credits(book))),
+      state?.opening && btn('重温开篇人物志', () => {
+        const opening = live.state.opening
+        const { cast, intro } = opening
+        modal('开篇人物志', div('credits', cast.map(c => div('',
+          h('h3',null,c.name,c.self && '（你）'), small(c.occupation), p(c.summary || c.tagline))),
+        intro && [h('h3',null,intro.scene), small(intro.speaker), p(intro.text)]), false, next => {
+          if (JSON.stringify(next.opening) !== JSON.stringify(opening)) dismiss()
+        })
+      }),
+      state?.phase === 'reading' && matchMedia('(max-width:959px)').matches && soundButton(),
+      btn('访客书签 / 恢复', settings), btn('显示与无障碍设置', settings),
+      btn('返回书桌', () => location.assign('/'))))
+  }, 'menu-button')
+}
+function roomBar() {
+  const sync = small('已同步')
+  live.local.sync = status => { sync.textContent = status }
+  return div('room-bar', small('桌号 ' + live.room.code), sync, soundButton(), menu(live.state.book))
+}
+function header(book) {
+  mast.replaceChildren(btn('故事书', () => location.assign('/'), 'brand', { title: '我的书架' }),
+    live ? small('桌号 ' + live.room.code) : '',
+    row(soundButton(), btn('设置', settings,'link'), book && menu(book)))
+}
+function mount(next, content, book = live?.state?.book) {
+  if (main.firstChild === content) return
   const changed = stage !== next
   const active = document.activeElement
   const key = active?.name || active?.getAttribute('aria-label') || active?.textContent
   const offset = active?.selectionStart
   const old = stage
   stage = next
+  document.body.dataset.phase = next
   main.replaceChildren(content)
   if (changed) {
-    header()
+    if (next === 'reading') mast.replaceChildren()
+    else header(book)
     main.focus({ preventScroll: true })
     window.scrollTo(0,0)
     const motion = next === 'closed' ? 'close' : old === 'invite' || !old ? 'open' : 'turn'
-    content.classList.add('motion-' + motion)
+    if (next !== 'reading') content.classList.add('motion-' + motion)
     notice(({ synopsis: '序言', casting: '出场角色', reading: '第一章', epilogue: '全书终', bound: '已装订' })[next] || '')
   } else if (active && !active.isConnected && key) {
     const target = Array.from(main.querySelectorAll('input,select,textarea,button')).find(v =>
@@ -72,13 +103,15 @@ function mount(next, content) {
 }
 function draw(ctx) {
   const { state: s, room } = ctx
-  ctx.turn = null
   ambience(s.phase === 'reading' ? ctx : null)
   if (ctx.local.lookBack || ['cover','synopsis'].includes(s.phase)) {
     mount('synopsis', synopsis({ book: s.book, room, ctx }))
   } else if (s.phase === 'casting') mount('casting', casting(ctx))
-  else if (s.phase === 'reading') mount('reading',reading(ctx))
-  else mount(s.closed || s.phase === 'bound' ? 'closed' : 'epilogue', epilogue(ctx))
+  else if (s.phase === 'reading') {
+    const view = reading(ctx, roomBar)
+    view.dataset.rev = s.rev
+    mount('reading',view)
+  } else mount(s.closed || s.phase === 'bound' ? 'closed' : 'epilogue', epilogue(ctx))
 }
 async function enter(room) {
   live?.stop()
@@ -96,32 +129,45 @@ async function route() {
     if (!/^[\w-]{3,32}$/.test(code)) throw Error('无法打开这张桌签')
     const room = await api('tables/' + code)
     const book = await synopsisOf(room.bookId)
-    const flip = () => room.joined ? enter(room) : mount('synopsis',synopsis({ book, room, enter }))
-    mount('invite',invited(room,book,flip))
-  } else if (edition) mount('bound',await bound(edition[1]))
-  else if (id) {
+    const flip = () => room.joined ? enter(room) : mount('synopsis',synopsis({ book, room, enter }),book)
+    mount('invite',invited(room,book,flip),book)
+  } else if (edition) {
+    const { book, content } = await bound(edition[1])
+    mount('bound',content,book)
+  } else if (id) {
     const [book, { books, presetOnly }] = await Promise.all([synopsisOf(id),api('desk')])
-    mount('synopsis',synopsis({ book, books, presetOnly, enter }))
+    mount('synopsis',synopsis({ book, books, presetOnly, enter }),book)
   } else mount('desk',await desk())
 }
 
 window.addEventListener('popstate', () => {
-  if (dialog.open) dismiss(false)
+  if (dialog.open && !history.state?.modal) dismiss(false)
+  else if (live?.local.closeDrawer && !history.state?.drawer) live.local.closeDrawer(false)
   else if (!history.state?.modal && location.hash !== currentHash) location.reload()
 })
 const currentHash = location.hash
-if (history.state?.modal) history.replaceState(null,'')
+if (history.state?.modal || history.state?.drawer) history.replaceState(null,'')
 document.addEventListener('keydown', e => {
-  if (dialog.open || !live?.turn || e.altKey || e.ctrlKey || e.metaKey ||
+  if (e.isComposing || dialog.open) return
+  if (live?.local.closeDrawer) {
+    if (e.key === 'Escape') live.local.closeDrawer()
+    return
+  }
+  if (!live?.turn || e.altKey || e.ctrlKey || e.metaKey ||
     e.target.closest('input,textarea,select,button')) return
   if (['ArrowLeft','ArrowRight'].includes(e.key)) {
     e.preventDefault()
     live.turn(e.key === 'ArrowLeft' ? -1 : 1)
   }
 })
-window.visualViewport?.addEventListener('resize', () => {
-  if (document.activeElement.matches('input,textarea')) document.activeElement.scrollIntoView({ block: 'nearest' })
-})
+function viewport() {
+  const v = window.visualViewport
+  if (!v || v.scale !== 1) return
+  document.documentElement.style.setProperty('--visible-height', v.height + 'px')
+  document.body.classList.toggle('keyboard', innerHeight - v.height > 130)
+}
+window.visualViewport?.addEventListener('resize', viewport)
+viewport()
 window.addEventListener('pagehide', () => { live?.stop(); ambience(null) })
 window.addEventListener('pageshow', e => { if (e.persisted) location.reload() })
 header()

@@ -147,17 +147,19 @@ def capture(x, sid, beat, b, position, seq, card, changes):
         "SELECT sheet_json,binding_json FROM characters WHERE instance_id=:i AND seat_id=:s",
         s=sid,
     )
-    items = [
-        dict(
-            handle=spatial.opaque(x, sid, r[0]),
-            label=x.pack.world["items"][r[1]]["label"],
-            count=r[2],
-        )
-        for r in x.sql(
-            "SELECT item_instance,item,count FROM inventory WHERE instance_id=:i AND seat=:s AND count>0 AND position IS NULL",
-            s=sid,
-        )
-    ]
+    items, placed = [], []
+    for key, item, count, location in x.sql(
+        """SELECT item_instance,item,count,position FROM inventory
+        WHERE instance_id=:i AND seat=:s AND count>0""",
+        s=sid,
+    ):
+        label = x.pack.world["items"][item]["label"]
+        if location is None:
+            items.append(dict(handle=spatial.opaque(x, sid, key), label=label, count=count))
+        else:
+            record = dict(label=label, count=count, position=location)
+            if allowed(x, sid, record):
+                placed.append(record)
     surfaces = dict(
         frame=frame(x, sid),
         sheet=x.pack.system.display(json.loads(char[0])),
@@ -165,6 +167,8 @@ def capture(x, sid, beat, b, position, seq, card, changes):
         background=json.loads(char[1]).get("background", ""),
         changes=changes,
     )
+    if placed:
+        surfaces["placedItems"] = placed
     for k, v in list(surfaces.items()):
         if not allowed(x, sid, v):
             if restricted(x, sid):
@@ -311,6 +315,51 @@ def _attach_frame_urls(x, m, snap, policy_rev, frame_data, snap_data):
     return out
 
 
+def opening(x, sid):
+    """Re-check public identities and the reader's first released snapshot."""
+    cast = []
+    denied = restricted(x, sid)
+    for seat, template, binding in x.sql(
+        """SELECT m.id,c.template_id,c.binding_json FROM members m
+        JOIN characters c ON c.instance_id=m.instance_id AND c.seat_id=m.id
+        WHERE m.instance_id=:i AND m.role='player' AND m.status!='left'
+        AND c.status='locked' ORDER BY m.id"""
+    ):
+        public = x.pack.cast.get(template, {}).get("public", {})
+        card = {
+            k: public[k]
+            for k in ("name", "occupation", "summary", "tagline")
+            if isinstance(public.get(k), str)
+        }
+        subject = json.loads(binding).get("subject")
+        if not card.get("name") or template in denied or (isinstance(subject, str) and subject in denied):
+            continue
+        aid = public.get("portrait")
+        asset = x.pack.assets.get(aid)
+        if asset and asset["public"] and media_allowed(x, sid, aid):
+            card["portrait"] = "/api/v1/public/" + asset["sha256"]
+        if allowed(x, sid, card):
+            cast.append(dict(card, self=seat == sid))
+    result = dict(cast=cast)
+    first = x.one(
+        "SELECT data FROM snapshots WHERE instance_id=:i AND seat=:s ORDER BY position LIMIT 1",
+        s=sid,
+    )
+    if first:
+        visible = narrow(x, sid, json.loads(first[0])).data
+        entry = visible.get("entry")
+        # Keep private lines, choices and pending interactions in the live stage.
+        if entry and not entry.get("whisper") and entry["kind"] in ("narration", "dialogue"):
+            intro = dict(
+                scene=visible.get("frame", {}).get("scene", ""),
+                speaker=entry["speaker"],
+                text=entry["text"],
+            )
+            if allowed(x, sid, intro):
+                result["intro"] = intro
+    return result
+
+
 def state(x, m, session):
     from .catalog import synopsis
 
@@ -360,6 +409,11 @@ def state(x, m, session):
     snap = cursor(x, sid)
     data = json.loads(snap["data"])
     result.update(narrow(x, sid, data).data)
+    result["opening"] = opening(x, sid)
+    for card in result["opening"]["cast"]:
+        if card["self"]:
+            result["profile"] = {k: v for k, v in card.items() if k != "self"}
+            break
     result.update(
         beatId=snap["beat"],
         cursor=snap["position"],

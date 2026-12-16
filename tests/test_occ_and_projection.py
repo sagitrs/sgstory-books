@@ -9,6 +9,24 @@ from storybooks.platform.ports import uid
 
 
 class Turns(Game):
+    def test_public_identity_and_placed_inventory(self):
+        self.setup_table()
+        self.launch()
+        s = self.state()
+        self.assertEqual(s["profile"], {"name": "墨"})
+        self.assertEqual(s["opening"]["cast"], [{"name": "墨", "self": True}])
+        self.assertNotIn("opening", self.state(self.k))
+        self.assertNotIn("placedItems", s)
+        handle = s["items"][0]["handle"]
+        self.submit(itemHandle=handle)
+        self.assertEqual(self.state()["intent"]["itemHandle"], handle)
+        move = dict(seat=self.sa, instance="pen", item="pen", delta=0, position="桌角")
+        self.publish(decision(effects={"inventory": [move]}))
+        s = self.state()
+        self.assertEqual(s["items"], [])
+        self.assertEqual(s["placedItems"], [dict(label="笔", count=1, position="桌角")])
+        self.fails(409, self.submit, itemHandle=handle)
+
     def test_claim_race(self):
         self.setup_table(two=True)
         barrier = threading.Barrier(2)

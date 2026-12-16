@@ -1,5 +1,5 @@
 import { api } from '../transport.js'
-import { h, div, row, p, small, title, btn, field, option, modal, report } from '../components/ui.js'
+import { h, div, row, p, small, title, btn, field, option, modal, dismiss, report } from '../components/ui.js'
 import { plate } from '../components/panorama.js'
 
 const slots = (ctx, name) => ctx.state.slots.filter(s => s.slot === name)
@@ -15,47 +15,66 @@ export function actions(ctx) {
     inspect(ctx, slots(ctx,'inspector-modal').find(v => v.handle === s.handle) || s), 'primary'))
 }
 export function drawerTabs(ctx) {
-  return slots(ctx,'drawer-tab').map(s => s.component === 'inspection' ?
-    [s.label, null, () => inspect(ctx, s)] :
-    [s.label, () => div('', s.items?.map(v => div('item', title(v.label), p(v.text), small(v.attribution))))])
+  return slots(ctx,'drawer-tab').map(s => ({
+    id: s.handle, label: s.label, title: s.label,
+    render: () => s.component === 'inspection' ?
+      btn(s.label, () => inspect(ctx, s)) :
+      div('', s.items?.map(v => div('item', title(v.label), p(v.text), small(v.attribution))))
+  }))
 }
 
 function inspect(ctx, slot) {
-  const { rev, policyRev, seat } = ctx.state
-  const body = div('inspector')
-  const signal = modal(slot.label, body, true)
-  const options = slot.options || []
-  const groups = [...new Map(options.map(o => [o.handle, o.group || o.label]))]
-  const picker = h('select', { 'aria-label': '选择目标' }, groups.map(([key,label]) => option(key,label)))
-  const angles = h('select', { 'aria-label': '选择视角' })
   const controls = row()
   const output = div('inspection')
-  body.append(controls,output)
-  let serial = 0
+  const body = div('inspector', controls, output)
+  const picker = h('select', { 'aria-label': '选择目标' })
+  const angles = h('select', { 'aria-label': '选择视角' })
+  const signal = modal(slot.label, body, true, state => {
+    const next = state.slots.find(s => s.handle === slot.handle && s.slot === slot.slot &&
+      s.component === slot.component && s.label === slot.label)
+    if (!next) return dismiss()
+    update(next)
+  })
+  let pending
+  signal.addEventListener('abort', () => pending?.abort())
   async function read() {
-    const request = ++serial
+    pending?.abort()
+    pending = new AbortController()
+    const { signal } = pending
+    const { rev, seat, policyRev } = ctx.state
     const query = new URLSearchParams({ rev })
     if (picker.value) query.set('target',picker.value)
     if (angles.value) query.set('angle',angles.value)
     output.replaceChildren('翻阅中…')
     const doc = await api(ctx.base + 'capabilities/' + slot.handle + '/read?' + query, { signal })
-    if (signal.aborted || request !== serial || ctx.state.seat !== seat || ctx.state.rev !== rev ||
+    if (signal.aborted || ctx.state.seat !== seat || ctx.state.rev !== rev ||
         doc.rev !== rev || doc.policyRev !== policyRev) return
     output.replaceChildren(title(doc.title), div('notice', doc.notice),
       ...(doc.frame ? [plate(doc.frame,signal)] : []), p(doc.caption),
       ...doc.entities.map(e => p(e.name || e.label)))
   }
   function choose() {
-    const list = options.filter(o => o.handle === picker.value && o.angle)
+    const list = (slot.options || []).filter(o => o.handle === picker.value && o.angle)
+    const angle = angles.value
     angles.replaceChildren(...list.map(o => option(o.angle, o.label)))
-    if (!controls.childElementCount && groups.length) controls.append(field('目标',picker))
+    if (list.some(o => o.angle === angle)) angles.value = angle
     if (list.length && !angles.isConnected) controls.append(field('视角',angles))
     if (!list.length && angles.isConnected) angles.parentNode.remove()
     read().catch(report)
   }
+  function update(next) {
+    slot = next
+    const groups = new Map((slot.options || []).map(o => [o.handle, o.group || o.label]))
+    const target = picker.value
+    picker.replaceChildren(...Array.from(groups, ([key,label]) => option(key,label)))
+    if (groups.has(target)) picker.value = target
+    if (groups.size && !picker.isConnected) controls.prepend(field('目标',picker))
+    if (!groups.size && picker.isConnected) picker.parentNode.remove()
+    choose()
+  }
   picker.onchange = choose
   angles.onchange = () => read().catch(report)
-  choose()
+  update(slot)
 }
 
 let audio, active, enabled = false

@@ -1,4 +1,4 @@
-import { h, div, row, small, p, title, btn, field, input, option, spread, duration, creditButton } from '../components/ui.js'
+import { h, div, row, small, p, title, btn, field, input, option, spread, duration } from '../components/ui.js'
 import { plate } from '../components/panorama.js'
 import { cover } from './desk.js'
 import { entry } from '../components/journal.js'
@@ -21,14 +21,16 @@ export function epilogue(ctx) {
         location.reload()
       }))
   }
+  // Other signatures change the room revision without changing this reader's page.
+  if (ctx.local.finalPage) return ctx.local.finalPage
   const view = s.frame?.views.find(v => v.dir === s.frame.defaultDir) || s.frame?.views[0]
   const draft = ctx.local.signing ||= { name: s.displayName, stamp: '', choice: {} }
   const signature = input('signature','留名',draft.name)
-  signature.oninput = () => { draft.name = signature.value }
+  signature.oninput = () => { draft.name = signature.value; if (draft.choice.signature) sign() }
   const stamp = h('select', { 'aria-label': '印章' }, option('', '不盖章'), s.stamps?.map(id => option(id,id)))
   const review = div('sign-line')
   stamp.value = draft.stamp
-  stamp.onchange = () => { draft.stamp = stamp.value }
+  stamp.onchange = () => { draft.stamp = stamp.value; if (draft.choice.signature) sign() }
   function show({ signature, stampId }) {
     review.replaceChildren(signature || '', stampId ? div('seal', stampId) : '')
   }
@@ -38,11 +40,12 @@ export function epilogue(ctx) {
     show(draft.choice)
   }
   const skip = () => { draft.choice = {}; review.replaceChildren('留白') }
-  return spread(book, [title('尾声'), view && plate(view), s.entry && entry({ ...s.entry, ending: null }),
+  ctx.local.finalPage = spread(book, [title('尾声'), view && plate(view, ctx.scope.signal), s.entry && entry({ ...s.entry, ending: null }),
     title('众人的去向'), p(s.ending)],
-  [title('全书终'), small('本局 · ' + duration(s.durationSeconds)), creditButton(book),
+  [title('全书终'), small('本局 · ' + duration(s.durationSeconds)),
     div('foot', small('留名可选，将与同桌分享。'), field('署名',signature), stamp,
       row(btn('留名盖章',sign),btn('跳过',skip)), review,
       small('签名截止 ' + new Date(s.signUntil*1000).toLocaleString('zh-CN')),
       btn('合上书本', () => ctx.change('epilogue/close', draft.choice), 'primary'))], 'epilogue')
+  return ctx.local.finalPage
 }

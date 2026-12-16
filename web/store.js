@@ -1,5 +1,5 @@
 import { api, write, watch, login, reader } from './transport.js'
-import { dismiss, report } from './components/ui.js'
+import { dismiss, report, notice, syncModal } from './components/ui.js'
 
 export const roomLink = code => '/?room=' + encodeURIComponent(code)
 export const bookLink = id => '/?book=' + encodeURIComponent(id)
@@ -13,8 +13,8 @@ export function openTable(room, render) {
   const table = 'tables/' + room.code + '/'
   let refreshTask, dirty, busy, listening
   const ctx = {
-    room, base, state: null, local: {}, draw: () => render(ctx),
-    stop: () => events.abort(),
+    room, base, state: null, local: {}, scope: new AbortController(), draw: () => render(ctx),
+    stop: () => { events.abort(); ctx.scope.abort() },
     get: path => api(base + path, { signal: events.signal }),
     post: (path, body = {}, rev, method) => write(base + path, { ...body, generation: room.generation }, rev, method),
     table: (path, body = {}) => write(table + path, { ...body, generation: room.generation }, ctx.state.tableRev),
@@ -31,26 +31,39 @@ export function openTable(room, render) {
       await login(reader().recovery)
       state = await ctx.get('state')
     }
+    if (events.signal.aborted || busy) return
+    ctx.local.sync?.('已同步')
+    const old = ctx.state
+    const reset = !old || ['seat','role','generation','phase','policyRev'].some(k => old[k] !== state[k])
+    if (!reset && old.rev === state.rev && old.tableRev === state.tableRev) return
+    if (reset) {
+      ctx.scope.abort()
+      ctx.scope = new AbortController()
+      ctx.local = {}
+      ctx.turn = null
+      delete ctx.scenario
+      dismiss()
+      notice('')
+      document.querySelector('main').replaceChildren()
+    }
     if (state.phase === 'reading' && state.role === 'keeper') {
       state.inbox = await ctx.get('keeper/inbox')
       ctx.scenario ||= await ctx.get('keeper/scenario')
     }
     if (events.signal.aborted || busy) return
-    const old = ctx.state
-    if (old?.rev === state.rev && old.tableRev === state.tableRev && old.phase === state.phase) return
-    dismiss()
-    if (old?.seat !== state.seat || old?.policyRev !== state.policyRev || old?.phase !== state.phase) ctx.local = {}
     ctx.state = state
+    syncModal(state)
     ctx.draw()
     if (state.phase === 'bound') events.abort()
     else if (!listening) {
       listening = true
       watch(base, events.signal, rev => {
         if (rev > ctx.state.rev) {
-          dismiss()
-          refresh().catch(report)
+          ctx.local.sync?.('同步中')
+          refresh().catch(error => { ctx.local.sync?.('连接中断'); report(error) })
         }
       }, async error => {
+        ctx.local.sync?.('重新连接')
         try {
           if (error?.status === 401) await login(reader().recovery)
           const current = await api(table)

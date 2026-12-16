@@ -1,4 +1,4 @@
-.cast-list,.rail,.preview,.sheet,.clues,.panel,.inspector,.inspection,.credits,.settings{display:grid;gap:14px}
+.cast-list,.rail,.preview,.sheet,.clues,.inspector,.inspection,.credits,.settings{display:grid;gap:14px}
 .cast-card{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:14px;text-align:left}
 .cast-card strong{font:700 1rem var(--book-title-face)}
 .cast-card img,.preview img{width:62px;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 4px 4px}
@@ -22,7 +22,6 @@ dialog>.between{margin-bottom:14px}
 .settings>:not(button),.settings button:last-of-type{grid-column:1/-1}
 .settings label{display:flex;align-items:center}
 .settings input[type=checkbox]{width:44px;margin:0;accent-color:var(--book-seal)}
-.panel{margin-top:16px}
 .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 24px}
 .scores .between{border-bottom:1px solid var(--rule)}
 .credits p{font-size:.95rem}

@@ -1,4 +1,4 @@
-import { h, div, row, p, small, title, btn, modal, form, field, input, submit, spread, creditButton } from '../components/ui.js'
+import { h, div, row, p, small, title, btn, modal, form, field, input, submit, spread, dismiss } from '../components/ui.js'
 
 function status(m) {
   if (m.status !== 'active') return '暂离'
@@ -15,7 +15,7 @@ function rail(ctx, self) {
       return ctx.mutate(() => ctx.table('keeper-invitations', { mode: 'ai' }))
     }
     return modal('邀请 AI 守秘人', form(
-      data => ctx.mutate(() => ctx.table('keeper-invitations', data)),
+      async data => { await ctx.mutate(() => ctx.table('keeper-invitations', data)); dismiss() },
       p('填写本桌服务端配置的守秘人账号与代号。'),
       field('账号', input('accountId','账号', '', 100)), field('代号', input('agentId','代号','',100)),
       submit('发出邀请')))
@@ -76,7 +76,7 @@ export function casting(ctx) {
       }, 'cast-card', { 'aria-pressed': selected === card.id })
   })
   return spread(book, [
-    div('between', title('出场角色'), creditButton(book)), small('推荐角色'), div('cast-list', cards),
+    div('between', title('出场角色')), small('推荐角色'), div('cast-list', cards),
     row(btn('返回序言', () => { ctx.local.lookBack = true; ctx.draw() }, 'link'))
   ], [preview(ctx, cast.cards.find(c => c.id === selected), self), rail(ctx, self),
     host ? div('foot', cast.blockers.length > 0 && h('ul', { className: 'blockers' },

@@ -17,6 +17,13 @@ async function claim(page,card) {
   await click(page,'准备')
   await button(page,'取消准备并编辑').waitFor()
 }
+async function menuCredits(page) {
+  assert.equal(await button(page,'创作署名与许可').count(),0)
+  await click(page,'菜单')
+  await click(page,'ℹ 版权与署名')
+  assert.match(await page.locator('dialog').innerText(),/Yochai Gal/)
+  await click(page,'关闭')
+}
 async function start(open) {
   const player = await open(), mobile = await open(true), keeper = await open()
   await player.goto('/')
@@ -33,6 +40,7 @@ async function start(open) {
   await player.locator('[data-code="keeper"]').waitFor()
   assert.ok(await button(player,'翻到第一章').isDisabled())
   assert.equal(await player.getByText('亲手车卡').count(),0)
+  await menuCredits(player)
   await click(player,'邀请 AI 守秘人')
   await player.locator('[name=accountId]').fill('test')
   await player.locator('[name=agentId]').fill('worker')
@@ -54,6 +62,15 @@ async function start(open) {
   await click(keeper,'准备')
   await click(player,'翻到第一章')
   await keeper.getByText('守秘人桌').waitFor()
+  await menuCredits(keeper)
+  assert.equal(await keeper.locator('.spread,.leaf').count(),0)
+  await fit(keeper)
+  await button(player,'提出行动').waitFor()
+  await player.locator('.inventory').getByText('可行动时选用').waitFor()
+  await click(player,'提出行动')
+  await player.getByLabel('提出行动内容').fill('观察')
+  await click(player,'取消')
+  await button(player,'插话').waitFor()
   await Promise.all([player,mobile].map(async page => {
     for(let i=0;i<2;i++) {
       await page.locator('.picture [data-painted]').waitFor()
@@ -74,6 +91,7 @@ async function finish({player,mobile,keeper,url}) {
   await keeper.getByLabel('结局与去向（留空则继续）').fill('晨雾散尽。')
   await click(keeper,'发布正文')
   await player.getByLabel('留名',{exact:true}).fill('归来者')
+  await menuCredits(player)
   await player.getByLabel('印章').selectOption('briar')
   await click(player,'留名盖章')
   await click(player,'合上书本')
@@ -129,14 +147,25 @@ async function freeform(open) {
   await click(page,'倾听')
   await page.getByText('只有风声。').waitFor()
   await click(page,'关闭')
-  await click(page,'书签')
+  await click(page,'角色卡')
+  assert.equal(await page.locator('.tabs button').count(),4)
   assert.equal(await page.locator('.track').count(),0)
-  await click(page,'关闭')
+  await click(page,'收起')
   await fit(page)
   await page.getByLabel('行动细节').fill('试笔')
   await click(page,'提交行动')
   await keeper.getByText('多段发布与效果').click()
   const seat = await keeper.getByLabel('发布给').locator('option').nth(1).getAttribute('value')
+  await keeper.getByLabel('段落 JSON',{exact:true}).fill(JSON.stringify([
+    {type:'narration',text:'风停了。'},{type:'decision',text:'下一步？'}
+  ]))
+  await click(keeper,'发布正文')
+  await click(page,'提出行动')
+  await page.getByLabel('提出行动内容').fill('换一支笔')
+  await click(page,'提出行动')
+  await keeper.locator('.queue').getByText('换一支笔').waitFor()
+  await keeper.locator('.queue').getByText(/propose/).waitFor()
+  await keeper.getByText('多段发布与效果').click()
   await keeper.getByLabel('段落 JSON',{exact:true}).fill(JSON.stringify([
     {type:'choice',to:seat,text:'哪一种笔？',options:[{id:'ink',label:'墨笔'},{id:'graphite',label:'铅笔'}]}
   ]))

@@ -60,9 +60,10 @@ export async function bound(id) {
     const job = await api(path + '/exports', { body: { format } })
     download(await blob('exports/' + job.jobId + '/file'), edition.title + '.' + format)
   }))
-  return spread(book, [small('已装订 · 个人藏本'), h('h1',null,edition.title),
+  const content = spread(book, [small('已装订 · 个人藏本'), h('h1',null,edition.title),
     p(edition.chapters.map(c => c.title).join(' · ')), small('时长 · ' + duration(colophon.durationSeconds)),
     title('留名'), colophon.signatures.map(s => row(s.name, s.stamp && div('seal',s.stamp))),
     creditButton(book), div('foot',edition.allowDownload ? [title('下载版本'),row(exports)] : small('仅可在浏览器内阅读'))],
   [field('正文',search),panel], 'bound')
+  return { book, content }
 }

@@ -46,7 +46,7 @@ export function report(err) {
     full: '本桌玩家已满。', started: '故事已经开始。', reserved: '守秘人席位已预留。',
     invalid_session: '书签无效或已过期。', review: '场景已变化，请复核行动。',
     audience_violation: '内容超出读者的可见范围。', invalid: '请核对填写的内容。',
-    busy: '暂时繁忙，请稍后重试。', target_changed: '请重新选择目标。'
+    busy: '暂时繁忙，请稍后重试。', target_changed: '请重新选择目标。', item_changed: '请重新选择物品。'
   }
   const message = err.reasons?.map(r => r.message).join(' ') ||
     messages[err.code] || err.message || '无法连接，请重试。'
@@ -80,21 +80,27 @@ export const spread = (book, left, right, cls = '') => applyTheme(div('spread ' 
   h('section', { className: 'leaf' }, left), h('section', { className: 'leaf' }, right)), book.theme)
 
 const dialog = document.querySelector('dialog')
-let origin, modalSignal
+let origin, modalSignal, refreshModal
+export function syncModal(state) {
+  refreshModal?.(state)
+}
 export function dismiss(back = true) {
   if (!dialog.open) return
+  refreshModal = null
   modalSignal.abort()
   dialog.close()
   dialog.replaceChildren()
   origin?.focus({ preventScroll: true })
+  origin = null
   if (back && history.state?.modal) history.back()
 }
 dialog.oncancel = e => { e.preventDefault(); dismiss() }
-export function modal(label, content, wide = false) {
+export function modal(label, content, wide = false, refresh) {
   if (!dialog.open) {
     origin = document.activeElement
     history.pushState({ modal: true }, '')
   }
+  refreshModal = refresh
   modalSignal?.abort()
   modalSignal = new AbortController()
   dialog.className = wide ? 'wide' : ''

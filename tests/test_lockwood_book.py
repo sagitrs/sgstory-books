@@ -409,6 +409,17 @@ class Manor(Game):
     def test_memory_policy_paused_and_active(self):
         self.start("erin", "roland", "cecilia")
         a, b, c = self.seats
+        state = self.state(self.b)
+        opening = state["opening"]
+        self.assertEqual(opening["intro"]["text"], self.pack.world["opening"][0]["text"])
+        names = ["erin", "roland", "cecilia"]
+        ordered = [self.pack.cast[n]["public"]["name"] for _, n in sorted(zip(self.seats, names))]
+        self.assertEqual([c["name"] for c in opening["cast"]], ordered)
+        self.assertEqual([c["self"] for c in opening["cast"]], [seat == b for seat in sorted(self.seats)])
+        self.assertEqual(state["profile"]["name"], self.pack.cast["roland"]["public"]["name"])
+        self.assertNotIn("background", str(opening))
+        portrait = self.state()["profile"]["portrait"]
+        self.assertIn(portrait, str(opening))
         self.submit()
         grant = {a: ["victim.name"]}
         self.fails(422, self.publish, decision("伊泽贝尔", effects=dict(knowledge=grant)))
@@ -441,6 +452,7 @@ class Manor(Game):
             state = self.state(reader)
             self.assertEqual(state["policyRev"], 1)
             self.assertNotIn("艾琳", str(state))
+            self.assertNotIn(portrait, str(state))
             self.assertNotIn("翻开手札", str(state))
             self.assertEqual(state["slots"], [])
         self.assertEqual(self.state()["policyRev"], 0)

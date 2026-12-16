@@ -43,12 +43,16 @@ def validate(draft, draws=(), constraints=None):
 
 
 def display(sheet):
+    tracks = []
+    for key, label in TRACKS.items():
+        current, cap = sheet[key], sheet["max_" + key]
+        track = dict(label=label, value=f"{current} / {cap}")
+        if cap > 0 and 0 <= current <= cap:
+            track.update(current=current, max=cap, ratio=current / cap)
+        tracks.append(track)
     return dict(
         name=sheet["name"],
-        tracks=[
-            dict(label=v, value=f"{sheet[k]} / {sheet['max_' + k]}")
-            for k, v in TRACKS.items()
-        ],
+        tracks=tracks,
         conditions=sheet["conditions"],
         skills=sheet["skills"],
         attributes=sheet["attributes"],

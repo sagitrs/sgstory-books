@@ -1,4 +1,4 @@
-import { h, div, btn, row, media, report } from './ui.js'
+import { h, div, btn, media, report } from './ui.js'
 
 const radians = Math.PI * 2
 const cardinal = { north: '北', east: '东', south: '南', west: '西' }
@@ -77,16 +77,6 @@ function overlays(g, view) {
       g.restore()
     }
   }
-  for (const spot of view.hotspots || []) {
-    const [x,y] = spot.shapes[0]
-    g.beginPath()
-    g.arc(x*X,y*Y,X*0.88,0,radians)
-    g.strokeStyle = 'white'
-    g.lineWidth = 2.5
-    g.fillStyle = '#271e1977'
-    g.fill()
-    g.stroke()
-  }
 }
 
 export function plate(view, signal) {
@@ -121,44 +111,96 @@ function hit(view, x, y) {
     handle: t?.handle, dir: view.dir, x, y }
 }
 
+export function validTarget(frame, target) {
+  if (!target?.dir) return true
+  const view = frame?.views.find(v => v.dir === target.dir)
+  if (!view) return false
+  const actual = hit(view, target.x, target.y)
+  return actual.kind === target.kind && actual.handle === (target.handle ?? undefined) &&
+    actual.label === target.label
+}
+
 export function panorama(ctx, select) {
-  const { local, state: { frame } } = ctx
-  if (!frame?.views.length) return div('empty-plate','插图暂不可见')
-  const views = [...frame.views].sort((a,b) => compass.indexOf(direction(a.dir)) - compass.indexOf(direction(b.dir)))
-  if (local.scene !== frame.sceneId) {
-    local.scene = frame.sceneId
-    local.dir = frame.defaultDir
-  }
+  const { local } = ctx
   const picture = div('picture')
-  const targets = row()
-  const directions = row()
-  const turn = n => show(views[(views.findIndex(v => v.dir === local.dir) + n + views.length) % views.length])
-  const prev = btn('‹', () => turn(-1), 'arrow prev', { 'aria-label': '向左转' })
-  const next = btn('›', () => turn(1), 'arrow next', { 'aria-label': '向右转' })
+  const heading = h('strong')
+  const list = div('target-list')
+  const toggle = btn('目标列表', () => expand(list.hidden), '', { 'aria-expanded': false })
+  const controls = div('directions',
+    btn('‹', () => turn(-1), 'arrow', { 'aria-label': '向左转' }), heading,
+    btn('›', () => turn(1), 'arrow', { 'aria-label': '向右转' }), toggle, list)
+  function expand(open) {
+    toggle.ariaExpanded = String(open)
+    list.hidden = !open
+  }
+  controls.onkeydown = e => {
+    if (e.key === 'Escape' && !list.hidden) { expand(false); toggle.focus() }
+  }
+  document.addEventListener('pointerdown', e => {
+    if (!controls.contains(e.target)) expand(false)
+  }, { signal: ctx.scope.signal })
+  let frame, views, paint, selected, current
+  ctx.scope.signal.addEventListener('abort', () => paint?.abort())
+  function turn(step) {
+    if (views.length) show(views[(views.indexOf(current) + step + views.length) % views.length])
+  }
+  ctx.turn = turn
+  function mark(target) {
+    selected = target
+    picture.querySelector('.selected-pin')?.remove()
+    if (current && target?.dir === current.dir) pin(target.x, target.y, 'selected-pin')
+  }
+  function pin(x,y,cls) {
+    const dot = div(cls)
+    dot.style.left = x + '%'
+    dot.style.top = y + '%'
+    picture.append(dot)
+  }
   function show(view) {
+    expand(false)
+    current = view
+    paint?.abort()
+    const pick = value => { expand(false); select(value) }
+    list.replaceChildren(btn('自身', () => pick({ kind:'self' })), btn('环境', () => pick({ kind:'ambient' })))
+    for (const b of controls.querySelectorAll('.arrow')) b.disabled = views.length < 2
+    heading.textContent = direction(view?.dir) || '—'
+    if (!view) return picture.replaceChildren('插图暂不可见')
     local.dir = view.dir
-    const canvas = plate(view)
+    paint = new AbortController()
+    const canvas = plate(view, paint.signal)
     let start, moved
-    canvas.onpointerdown = e => { start = e.clientX; moved = false }
+    canvas.onpointerdown = e => {
+      start = e.isPrimary ? e : null
+      moved = !start
+    }
+    canvas.onpointercancel = () => { start = null; moved = true }
     canvas.onpointerup = e => {
-      if (Math.abs(e.clientX-start) > 40) {
-        moved = true
-        turn(e.clientX < start ? 1 : -1)
-      }
+      if (!start || e.pointerId !== start.pointerId) return
+      const dx = e.clientX - start.clientX, dy = e.clientY - start.clientY
+      moved = Math.hypot(dx,dy) > 12
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1)
     }
     canvas.onclick = e => {
       if (moved) return
       const bounds = canvas.getBoundingClientRect()
-      select(hit(view, (e.clientX-bounds.left)*100/bounds.width, (e.clientY-bounds.top)*100/bounds.height))
+      pick(hit(view, (e.clientX-bounds.left)*100/bounds.width, (e.clientY-bounds.top)*100/bounds.height))
     }
     picture.replaceChildren(canvas)
-    if (views.length > 1) picture.append(prev,next)
-    targets.replaceChildren(...[...view.masks,...view.hotspots].map(t =>
-      btn(t.label, () => select(hit(view,...t.shapes[0].slice(0,2))), 'target')))
-    Array.from(directions.children).forEach((b,i) => b.ariaPressed = String(views[i] === view))
+    for (const spot of view.hotspots) pin(...spot.shapes[0].slice(0,2),'pin')
+    mark(selected)
+    for (const t of [...view.masks,...view.hotspots]) {
+      list.append(btn(t.label, () => pick(hit(view,...t.shapes[0].slice(0,2))), 'target'))
+    }
   }
-  views.forEach(v => directions.append(btn(direction(v.dir), () => show(v))))
-  ctx.turn = turn
-  show(views.find(v => v.dir === local.dir) || views[0])
-  return div('panorama', picture, div('between', directions, targets))
+  function update(next) {
+    if (views && JSON.stringify(next) === JSON.stringify(frame)) return
+    frame = next
+    views = [...(frame?.views || [])].sort((a,b) => compass.indexOf(direction(a.dir)) - compass.indexOf(direction(b.dir)))
+    if (local.scene !== frame?.sceneId) {
+      local.scene = frame?.sceneId
+      local.dir = frame?.defaultDir
+    }
+    show(views.find(v => v.dir === local.dir) || views[0])
+  }
+  return { controls, picture, mark, update }
 }
